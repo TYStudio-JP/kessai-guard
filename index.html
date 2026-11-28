@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kessai Guard｜クレジットマスター攻撃を WooCommerce ショップのサーバーで止める決済ガード</title>
+<meta name="description" content="WooCommerce のカードテスト攻撃（クレジットマスター攻撃）・ボット注文・購入手続きの大量送信を、お客様に CAPTCHA を見せずにショップのサーバーで止める WordPress プラグイン。無料版は WordPress 公式ディレクトリで配布。Pro は保留注文の確認、独自ルール、2段階認証、チャージバック用の証拠レポートなど。14日間無料でお試しできます（カード登録不要）。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kessai Guard（決済ガード）for WooCommerce">
+<meta property="og:description" content="クレジットマスター攻撃を、ショップのサーバーで止める。セキュリティ・チェックリストの申告にも役立つ、日本の WooCommerce ショップのための決済ガード。">
+<meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og.png">
+<meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#0f6b5c; --accent-ink:#ffffff; --accent-soft:#e8f4f1;
+	--warm:#fff4e5; --warm-ink:#8a4b00; --alert:#b32d2e; --alert-soft:#fcf0f1; --link:#1a56db;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.01em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px}
+.brand small{font-weight:400;color:var(--sub);font-size:13px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 22px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(.92)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-small{padding:8px 14px;font-size:14px}
+.note{font-size:14px;color:var(--sub)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.45;margin:0 0 18px;letter-spacing:.02em}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.5;margin:0 0 20px}
+h3{font-size:20px;line-height:1.5;margin:0 0 10px}
+p{margin:0 0 16px}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:6fr 5fr}}
+.hero h1{font-size:clamp(23px,6.1vw,36px)}
+.hero figure .shot{max-height:640px;overflow:hidden}
+.hero .lead{font-size:18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 8px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.facts{display:grid;grid-template-columns:1fr;gap:16px;margin:8px 0 20px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.fact b{display:block;font-size:26px;line-height:1.3;color:var(--alert)}
+.fact p{margin:6px 0 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:800px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card h3{font-size:18px}
+.card p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.feature{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
+.feature:first-of-type{border-top:0}
+@media(min-width:860px){.feature{grid-template-columns:5fr 6fr;gap:36px}}
+.feature ul{margin:0 0 12px;padding-left:1.2em}
+.feature li{margin-bottom:4px}
+figure{margin:0}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+td.c,th.c{text-align:center;white-space:nowrap}
+.yes{color:var(--accent);font-weight:700}
+.no{color:#8c8f94}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--accent)}
+.plan h3{margin-bottom:4px}
+.plan .who{font-size:14px;color:var(--sub);margin-bottom:14px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.price b{font-size:24px}
+.price span.y{font-size:13px;color:var(--sub);display:block}
+.plan .btns{margin-top:auto;display:grid;gap:8px;padding-top:14px}
+.trialbox{background:var(--accent-soft);border:1px solid #b5dcd3;border-radius:12px;padding:24px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.howto{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:860px){.howto{grid-template-columns:5fr 6fr}}
+dl.words{margin:0;display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:6px 16px;font-size:16px}
+dl.words dt{font-family:ui-monospace,Consolas,monospace;font-weight:700;overflow-wrap:anywhere}
+dl.words dd{margin:0}
+@media(max-width:520px){dl.words{grid-template-columns:1fr;gap:2px}dl.words dt{white-space:normal;margin-top:8px}}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:12px 0 0}
+.src{font-size:13px;color:var(--sub)}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
+@media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img src="img/icon.png" alt="">Kessai Guard<small>by TYStudio</small></a>
+		<a class="btn btn-main btn-small" href="#free">無料版を入れる</a>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<span class="kicker">WooCommerce 用・CAPTCHA なし</span>
+			<h1>クレジットマスター攻撃を、<br>ショップのサーバーで<wbr>止める。</h1>
+			<p class="lead">盗んだカード番号をボットが何百回も試す「カードテスト攻撃」。Kessai Guard（決済ガード）は、そのリクエストを WooCommerce が注文を作る前、カード会社に照会が行く前に止めます。本物のお客様には何も見せません。</p>
+			<p>守りの中心はすべて<strong>無料版</strong>です。注文の確認や独自ルール、ログインの2段階認証まで必要なお店には <strong>Pro</strong> があります。</p>
+			<div class="cta-row">
+				<a class="btn btn-main" href="#free">無料版を入れる</a>
+				<a class="btn btn-sub" href="#trial">Pro を14日間 無料で試す</a>
+			</div>
+			<p class="note">無料版は WordPress 公式ディレクトリで配布。Pro のお試しはカード登録なし。</p>
+		</div>
+		<figure>
+			<div class="shot"><img src="img/free-dashboard.webp" alt="Kessai Guard のダッシュボード。保護の状態、決済の試行・失敗・ブロックの件数、グラフと最近の記録"></div>
+			<figcaption class="cap">無料版のダッシュボード（見本の架空のお店）</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>小さなお店ほど、狙われると痛い</h2>
+		<div class="facts">
+			<div class="fact"><b>約510億円</b><p>2025年のクレジットカード不正利用の被害額。そのほとんどが番号盗用です。</p></div>
+			<div class="fact"><b>数万回</b><p>クレジットマスター攻撃は、短い時間に数万回の試行に達することがあります。</p></div>
+			<div class="fact"><b>決済の停止</b><p>攻撃が続くと、カード会社から決済そのものを止められることがあります。</p></div>
+		</div>
+		<p>しかも 2025年からは、カードを扱うネットショップは決済代行会社に「セキュリティ・チェックリスト」を提出し、<strong>クレジットマスター攻撃への対策</strong>を申告するよう求められています。</p>
+		<p class="src">出典：<a href="https://ecnomikata.com/ecnews/marketing/49820/">ECのミカタ（日本クレジット協会の集計）</a>／<a href="https://paymentnavi.com/?p=144283">ペイメントナビ</a>／<a href="https://docs.stripe.com/disputes/prevention/card-testing?locale=ja-JP">Stripe「カードテスト」</a>／<a href="https://www.meti.go.jp/press/2024/03/20250305002/20250305002.html">経済産業省（クレジットカード・セキュリティガイドライン 6.0版）</a></p>
+	</div>
+</section>
+
+<section id="free">
+	<div class="wrap">
+		<span class="tag tag-free">無料版</span>
+		<h2>無料版で、ここまで守れます</h2>
+		<p>機能の制限もお試し期間もありません。入れて有効化するだけで、標準の設定で守り始めます。</p>
+
+		<div class="feature">
+			<div>
+				<h3>1. IP アドレスだけに頼らない回数制限</h3>
+				<p>決済の試行と失敗を、IP アドレス・顧客アカウント・メールアドレス・ブラウザごとに数えます。上限に達した相手はしばらく締め出し、くり返すほど長くなります。</p>
+				<ul>
+					<li>入力漏れで差し戻された送信は数えないので、郵便番号を打ち間違えたお客様は止まりません</li>
+					<li>他人のメールアドレスを書いて大量に送っても、その本人は締め出されません</li>
+					<li>誤って止められたお客様には、ボタン1つの確認で再挑戦の道を残します。入力した内容は消えません</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/free-log.webp" alt="アクティビティログ。「同じ IP アドレスから10分間に5回の決済の試行（上限5回）」のように理由が文章で残る" loading="lazy"></div><figcaption class="cap">記録には、止めた理由が文章で残ります</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. CAPTCHA なしのブラウザチェック</h3>
+				<p>本物のブラウザは裏で小さな計算問題を解き、署名付きの「通行証」を受け取ります。お客様の画面には何も出ません。購入手続きに直接送りつけるスクリプトは通行証を持っていないので、見分けられます。</p>
+				<p>見えない罠の入力欄と、リクエストが名乗るソフトウェアの確認で、単純なボットも止めます。必要なら Cloudflare Turnstile・reCAPTCHA・hCaptcha も足せます（確認を求められたお客様にだけ表示）。</p>
+			</div>
+			<figure><div class="shot"><img src="img/free-checkout.webp" alt="購入手続きの画面。追加の確認を求められたときの表示（日本語）" loading="lazy"></div><figcaption class="cap">確認を求めるのは、怪しいと判断したときだけです</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. 攻撃を自動で察知する「攻撃モード」</h3>
+				<p>IP アドレスを毎回変える分散型の攻撃は、お店全体の数字にしか表れません。決済の失敗が急に増え、しかも大半が失敗しているとき、攻撃モードが自動で始まり、攻撃が続くあいだ3段階で守りを強めます。</p>
+				<ul>
+					<li>セールで普段どおりにカードが断られるだけの状態とは区別します</li>
+					<li>攻撃が始まったらメールでお知らせ</li>
+					<li>緊急解除のボタンもあります</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/free-attack.webp" alt="攻撃モードがオンになったダッシュボード" loading="lazy"></div><figcaption class="cap">攻撃モード中の表示</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. すべての注文にリスクスコア</h3>
+				<p>注文ごとに 0〜100 の点数と、その理由を日本語で付けます。1つのネットワークから複数のメールアドレス、1つの住所に複数の購入者、請求先と配送先の国の食い違い、など。</p>
+				<p>日本の住所にも対応：局留め・営業所止め・私書箱・転送サービス、日本の住所なのに日本の電話番号ではない番号、漢数字の番地も数字として比べます。</p>
+			</div>
+			<figure><div class="shot"><img src="img/free-order.webp" alt="注文画面のリスクスコア。点数と理由が並ぶ" loading="lazy"></div><figcaption class="cap">注文画面に点数と理由が出ます</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>5. 「ガイドライン点検」で申告の準備</h3>
+				<p>クレジットカード・セキュリティガイドライン（6.1版・2026年3月）がネットショップに求める対策を一覧にし、プラグインが自分で確かめられる項目は自動で埋めます。残りはご自分で答えてメモを残し、印刷や PDF 保存ができます。</p>
+				<p class="note">ご自身で確かめるための補助です。適合の証明書ではありません。</p>
+			</div>
+			<figure><div class="shot"><img src="img/free-guideline.webp" alt="ガイドライン点検の画面。対策ごとに対応状況と根拠の項番が並ぶ" loading="lazy"></div><figcaption class="cap">ガイドライン点検（管理画面が日本語のときに表示）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>6. お店に合わせて、ボタン1つで設定</h3>
+				<p>「標準・慎重・厳しめ」の3段階と、6種類のお店（物販、デジタル商品・チケット・ギフトカード、定期購入、法人向け、家電、宿泊・旅行予約）から選ぶと、すべての上限がまとめて決まります。</p>
+				<p>ほかにも：止めずに記録だけする「様子見モード」、クーポンの総当たりとカートの買い占め対策、ログインと会員登録の回数制限、ヘルスチェック、設定のバックアップ。</p>
+			</div>
+			<figure><div class="shot"><img src="img/free-settings.webp" alt="設定画面の上部。お店の種類と強さを選ぶかんたん設定" loading="lazy"></div><figcaption class="cap">かんたん設定</figcaption></figure>
+		</div>
+
+		<p style="margin-top:24px"><a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/">無料版を入れる（WordPress 公式ディレクトリ）</a></p>
+		<p class="note">WordPress の管理画面で「プラグイン → 新規追加」から「Kessai Guard」で検索しても入れられます。WooCommerce が必要です。</p>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>セキュリティ・チェックリストの ⑤ に</h2>
+		<p>決済代行会社に出す「セキュリティ・チェックリスト」の ⑤「クレジットマスター攻撃への対策」では、次の対策のうち少なくとも1つを行うよう求められています。Kessai Guard で行えることは次のとおりです。</p>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th>求められている対策（例）</th><th>Kessai Guard でできること</th></tr></thead>
+			<tbody>
+				<tr><td>不審な IP アドレスからのアクセスを制限する</td><td>回数を超えた IP アドレスの自動締め出し、ブロックリスト、攻撃モード<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
+				<tr><td>同じ会員によるカード情報の入力回数を制限する</td><td>顧客アカウント・メールアドレス・ブラウザごとの決済の回数制限<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
+				<tr><td>決済エラーの理由を画面に出さない</td><td>今後の版で対応予定</td></tr>
+				<tr><td>3D セキュアなどの本人確認</td><td>3D セキュアそのものは決済代行会社の機能です。Pro はリスクの高い注文にメールでの6桁コードを求めたり、WooPayments・Stripe の 3D セキュアの結果を読み取って利用率を集計したりできます<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span></td></tr>
+				<tr><td>カードの有効性確認の回数を制限する</td><td>決済の試行と失敗の回数制限。上限を超えたリクエストは、カード会社に照会が行く前に止めます<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p style="margin-top:16px">不正ログイン対策（ログイン時の回数制限・新しいネットワークからのログイン通知・2段階認証など）も、回数制限は無料版、2段階認証とログインコードは Pro で行えます。</p>
+		<p class="note">申告の書き方や、どの対策で足りるかは、決済代行会社とカード会社の判断によります。ご契約先の案内をご確認ください。<span class="src">参考：<a href="https://www.cardservice.co.jp/info/guide/pdf/securityguide3_csv.pdf">クレジットマスター対策の例（別紙）</a></span></p>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<span class="tag tag-pro">Pro</span>
+		<h2>Pro は「見る」から「動く」へ</h2>
+		<p>無料版はリスクの高い注文を見つけて知らせます。Pro は、その注文を止める・保留する・確かめる、まで行います。返金やキャンセルを勝手にすることはありません。</p>
+
+		<div class="feature">
+			<div>
+				<h3>1. 怪しい注文を保留して、ひと目で判断</h3>
+				<p>点数の高い注文を、発送前に「保留」にできます。保留した注文は一覧にまとまり、「問題なし」「不正」をワンクリックで決められます。スタッフにはメールで、お客様には「お支払いは受け付けたうえで、注文を確認している」ことをお知らせします。</p>
+				<ul>
+					<li>点数に応じて、決済前の追加確認・メールでの6桁コード・注文のお断りも選べます</li>
+					<li>不正と決めた注文と情報が共通する注文は、まとめてお断りできます</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/pro-review.webp" alt="保留中の注文の一覧。点数・理由と「問題なし」「不正」のボタン" loading="lazy"></div><figcaption class="cap">保留中の注文の一覧</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. お店だけのルール</h3>
+				<p>「海外発送で3万円以上」「このカテゴリーは初めてのお客様だけ確認」のように、注文金額・国・支払い方法・商品・カテゴリー・メールのドメイン・お客様の種類を組み合わせたルールを作れます。</p>
+				<p>新しいルールは<strong>シャドーモード</strong>で試せます。本番の設定はそのままに「このルールなら何を止めていたか」を見てから反映できます。限定品やチケットの「お一人様2点まで（30日以内）」の購入制限も、配送先の住所で同じ人を見分けます。</p>
+			</div>
+			<figure><div class="shot"><img src="img/pro-rules.webp" alt="独自ルールの設定画面" loading="lazy"></div><figcaption class="cap">独自ルールの設定</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. 決済代行会社の判定とチャージバック対策</h3>
+				<p>WooPayments と WooCommerce Stripe Gateway が返すリスク判定・3D セキュアの結果・カードの情報（海外発行・プリペイド・1枚のカードを複数のメールアドレスで使用）を点数に入れます。</p>
+				<p>チャージバック（支払いの異議申し立て）に答えるための<strong>証拠レポート</strong>を注文ごとに印刷でき、その月のチャージバック率が設定した水準に近づくと早めに知らせます。</p>
+			</div>
+			<figure><div class="shot"><img src="img/pro-evidence.webp" alt="注文ごとの証拠レポート。注文の経緯・点数・確認の記録" loading="lazy"></div><figcaption class="cap">注文ごとの証拠レポート</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. 不正ログイン対策（2段階認証）</h3>
+				<p>ガイドラインが求める不正ログイン対策を、お客様のアカウントにも用意しました。</p>
+				<ul>
+					<li>認証アプリでの2段階認証（QR コードはお店のサーバーで描画、予備のコードつき）</li>
+					<li>正しいパスワードのあとにメールでログインコード（新しいネットワークからだけ、または毎回）</li>
+					<li>メールアドレスを変えるときはパスワードかアプリのコードを確認</li>
+					<li>新しいネットワークからログインがあったら、お客様にメール</li>
+					<li>新規会員登録のメール確認</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/pro-security.webp" alt="アカウントの保護の設定画面" loading="lazy"></div><figcaption class="cap">アカウントの保護の設定</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>5. レポートと通知</h3>
+				<p>保護の効果、攻撃ごとの始まりから終わりまでの経過、記録の多い IP アドレス、月ごとの不正被害の見込み額（ガイドラインの「不正顕在化加盟店」の目安 50万円を超えた月はメール）、3D セキュアの利用率。記録とガイドライン点検は CSV で書き出せます。</p>
+				<p>攻撃や保留の通知は Slack・Chatwork・Microsoft Teams・Discord・Webhook へ。攻撃が終わったときのまとめと、週ごとのまとめメールも届きます。攻撃のあとに残った未払いの注文は、まとめて片付けられます。</p>
+			</div>
+			<figure><div class="shot"><img src="img/pro-reports.webp" alt="レポート画面" loading="lazy"></div><figcaption class="cap">レポート</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>無料版と Pro のちがい</h2>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th></th><th class="c">無料版</th><th class="c">Pro</th></tr></thead>
+			<tbody>
+				<tr><td>決済の試行・失敗の回数制限（IP・アカウント・メール・ブラウザ）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>CAPTCHA なしのブラウザチェック・罠の入力欄</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>攻撃モード（自動・3段階）と開始のメール</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>ブロック画面、追加確認、Turnstile・reCAPTCHA・hCaptcha</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>クーポンの総当たり・カートの買い占め対策</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>ログイン・会員登録の回数制限</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>注文ごとのリスクスコア（日本の住所に対応）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>ダッシュボード・記録・ブロックリスト・ヘルスチェック</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>ガイドライン点検（印刷・PDF）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>点数に応じた保留・追加確認・メールコード・お断り</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>保留中の注文の一覧とワンクリックの判断</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>独自ルール・シャドーモード・購入数の制限</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>決済代行会社の判定・カード情報・3D セキュアの結果</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>チャージバックの証拠レポート・チャージバック率の警告</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>お客様アカウントの2段階認証・ログインコード</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>Slack・Chatwork などへの通知、攻撃が終わったときのまとめ、週ごとのまとめ</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>レポート（被害の見込み額・3D セキュア利用率）と CSV</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>攻撃後の未払い注文の片付け</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>メールでのサポート</td><td class="c no">－</td><td class="c yes">○</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="note" style="margin-top:12px">Pro は無料版の機能をすべて含む別のプラグインです。Pro を有効化すると無料版は止まり、設定と記録はそのまま引き継がれます。</p>
+	</div>
+</section>
+
+<section id="trial">
+	<div class="wrap narrow">
+		<div class="trialbox">
+			<h2>Pro を 14日間、無料で試せます</h2>
+			<p>カードの登録は要りません。メールアドレスだけで始められます。</p>
+			<ol class="steps">
+				<li>下のボタンから申し込みます。画面は英語で、入れるのは Email address（メールアドレス）、First name（名）、Last name（姓）だけです。お知らせメールが要らなければ「Do NOT send me …」を選び、「Start Trial」を押します。</li>
+				<li>届いたメールから Pro のファイル（ZIP）をダウンロードし、「プラグイン → 新規追加 → プラグインのアップロード」で入れて有効化します。無料版は自動で止まり、設定はそのまま使えます。</li>
+				<li>案内に沿って、メールにあるライセンスキーを入れれば使えます。</li>
+			</ol>
+			<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?trial=free">14日間 無料で試す</a></p>
+			<p class="note">お試しが終わって購入しなかった場合、Pro だけの機能は止まり、無料版と同じ守りに戻ります。入れた設定は消えないので、あとから購入すればそのまま使えます。自動で課金されることはありません。</p>
+		</div>
+	</div>
+</section>
+
+<section id="price" class="soft">
+	<div class="wrap">
+		<h2>価格</h2>
+		<p>年額と買い切りから選べます。円はおおよその金額（1ドル＝150円で計算）で、実際の請求額はカード会社のレートで決まります。</p>
+		<div class="plans">
+			<div class="plan pop">
+				<h3>1サイト</h3>
+				<div class="who">お店のサイトが1つの方</div>
+				<div class="price"><div>年額<span class="y">毎年更新</span></div><div><b>$39</b><span class="y">約5,900円</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span></div><div><b>$79</b><span class="y">約11,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=1&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=1&amp;billing_cycle=annual">年額で購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>5サイト</h3>
+				<div class="who">複数のお店・サイトをお持ちの方</div>
+				<div class="price"><div>年額</div><div><b>$79</b><span class="y">約11,900円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$159</b><span class="y">約23,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=5&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=5&amp;billing_cycle=annual">年額で購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>サイト数無制限</h3>
+				<div class="who">お客様のショップを制作・運用する方</div>
+				<div class="price"><div>年額</div><div><b>$149</b><span class="y">約22,400円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$299</b><span class="y">約44,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=unlimited&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=unlimited&amp;billing_cycle=annual">年額で購入</a>
+				</div>
+			</div>
+		</div>
+		<ul class="note" style="margin-top:18px">
+			<li>購入から14日以内なら、理由を問わず全額返金します。</li>
+			<li>年額を更新しなかった場合も、Pro の機能はそのまま使い続けられます。止まるのは更新（新しい版）とサポートだけです。</li>
+			<li>買い切りは、追加の支払いなしで新しい版も受け取れます。</li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<h2>購入画面の進み方（画面は英語です）</h2>
+		<p>お支払いは、ソフトウェア販売の代行会社 Freemius（米国）の画面で行います。日本語にはまだ対応していないので、入れる欄を日本語で説明します。</p>
+		<div class="howto">
+			<div>
+				<dl class="words">
+					<dt>Email address</dt><dd>メールアドレス（ライセンスキーと領収書が届きます）</dd>
+					<dt>First name</dt><dd>名（例：Taro）</dd>
+					<dt>Last name</dt><dd>姓（例：Yamada）</dd>
+					<dt>No thanks</dt><dd>入力途中の内容を保存してお知らせメールを送る機能を断るときに押します（押さなくても購入できます）</dd>
+					<dt>Card / PayPal</dt><dd>カードか PayPal を選びます</dd>
+					<dt>Credit or debit card number</dt><dd>カード番号</dd>
+					<dt>Expiry</dt><dd>有効期限（月/年）</dd>
+					<dt>Security code</dt><dd>カード裏面の3桁の番号</dd>
+					<dt>Country</dt><dd>国（Japan のままで大丈夫です）</dd>
+					<dt>Postal code</dt><dd>郵便番号（例：1000001）</dd>
+					<dt>Unlimited</dt><dd>オンにするとサイト数無制限に変わり、差額が加わります。1サイトならオフのまま</dd>
+					<dt>Review Order</dt><dd>注文内容の確認へ進みます。次の画面で支払いを確定します</dd>
+					<dt>Single Site</dt><dd>右側のサイト数（5-Sites・Unlimited Sites に変えられます）</dd>
+					<dt>One Time payment</dt><dd>買い切り（年額のときは Annual と出ます）</dd>
+					<dt>Total</dt><dd>お支払い額（ドル）</dd>
+				</dl>
+				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン入力欄、「Enter license key」は更新するときの入力欄です。どちらも使わなくてかまいません。</p>
+			</div>
+			<figure><div class="shot"><img src="img/checkout.webp" alt="Freemius の購入画面（英語）" loading="lazy"></div><figcaption class="cap">実際の購入画面（1サイト・買い切りの場合）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>よくある質問</h2>
+		<details><summary>無料版だけでも守れますか？</summary><p>はい。回数制限・ブラウザチェック・攻撃モード・リスクスコア・ガイドライン点検は無料版の機能で、期限や件数の制限もありません。怪しい注文を自動で保留したい、お客様のログインに2段階認証を付けたい、という場合に Pro をお使いください。</p></details>
+		<details><summary>本物のお客様が止められてしまいませんか？</summary><p>入力の打ち間違いは数えない、会社や携帯回線のように1日に何件も支払いがある IP アドレスは自動で締め出さない、誤って止められた方には短い確認で再挑戦の道を残す、など、お客様を止めない作りにしています。心配なら、最初は「様子見モード」で、止めずに記録だけ取ることもできます。</p></details>
+		<details><summary>セキュリティ・チェックリストの申告に使えますか？</summary><p>⑤「クレジットマスター攻撃への対策」に挙がっている対策のうち、不審な IP アドレスの制限・カード情報の入力回数の制限・有効性確認の回数の制限を無料版で行えます。ガイドライン点検の画面で、ご自分の対策状況を一覧にして印刷できます。どの対策で足りるかの判断は、決済代行会社とカード会社によります。</p></details>
+		<details><summary>3D セキュアの代わりになりますか？</summary><p>なりません。3D セキュア（本人認証）は決済代行会社が提供するもので、ガイドラインでは原則として必須です。Kessai Guard は、カード会社に照会が行く前の段階でボットや総当たりを止める、3D セキュアとは別の守りです。両方を使ってください。</p></details>
+		<details><summary>どの決済サービスで使えますか？</summary><p>WooCommerce の購入手続きで動くので、決済サービスを問いません。従来の購入手続き・ブロックの購入手続き・注文の支払いページ・マイアカウントの支払い方法の追加を守ります。Pro の「決済代行会社の判定」の読み取りは WooPayments と WooCommerce Stripe Gateway に対応しています。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>守りの判定はすべてお店のサーバーの中で行い、外部のサービスは使いません。データが外に出るのは、有効化のあとに Freemius へのオプトインを選んだときと、任意の CAPTCHA をオンにしたときだけです。お客様や注文のデータを Freemius に送ることはありません。</p></details>
+		<details><summary>管理画面は日本語ですか？</summary><p>Pro は日本語の翻訳を同梱しています。無料版の日本語は WordPress 公式の翻訳として配信されます（配信が始まるまでは英語で表示されます）。</p></details>
+		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
+		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
+		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius（米国）です。</p></details>
+		<details><summary>問い合わせはどこからできますか？</summary><p>無料版のご質問は、<a href="https://ja.wordpress.org/support/plugin/tystudio-kessai-guard/">WordPress 公式の日本語サポートフォーラム</a>へどうぞ。Pro（お試しを含む）をお使いの方は、申し込みのときに届いたメールに返信してください。日本語でかまいません。</p></details>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow" style="text-align:center">
+		<h2>攻撃を受けてからでは、手数料も信用も戻りません。</h2>
+		<p>まずは無料版で、今日から守りを始めてください。</p>
+		<div class="cta-row" style="justify-content:center">
+			<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/">無料版を入れる</a>
+			<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?trial=free">Pro を14日間 無料で試す</a>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<div class="sticky"><div class="wrap"><a class="btn btn-main btn-small" href="#free">無料版</a><a class="btn btn-sub btn-small" href="#trial">Pro を試す</a></div></div>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>Kessai Guard ／ 制作：TYStudio</p>
+		<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のお店とデータはすべて架空のものです。WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。</p>
+	</div>
+</footer>
+
+</body>
+</html>
