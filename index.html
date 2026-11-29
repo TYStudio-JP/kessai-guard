@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kessai Guard｜クレジットマスター攻撃を WooCommerce ショップのサーバーで止める決済ガード</title>
-<meta name="description" content="WooCommerce のカードテスト攻撃（クレジットマスター攻撃）・ボット注文・購入手続きの大量送信を、お客様に CAPTCHA を見せずにショップのサーバーで止める WordPress プラグイン。無料版は WordPress 公式ディレクトリで配布。Pro は保留注文の確認、独自ルール、2段階認証、チャージバック用の証拠レポートなど。14日間無料でお試しできます（カード登録不要）。">
+<meta name="description" content="WooCommerce のカードテスト攻撃（クレジットマスター攻撃）・ボット注文・購入手続きの大量送信を、お客様に CAPTCHA を見せずにショップのサーバーで止める WordPress プラグイン。無料版は WordPress 公式ディレクトリで配布。Pro は申告書の「脆弱性対策」を埋めるサイトの守り（秘密のログインアドレス・毎週のサイト検査・決済画面の改ざん検知・申告書の回答案）、保留注文の確認、独自ルール、2段階認証など。14日間無料でお試しできます（カード登録不要）。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kessai Guard（決済ガード）for WooCommerce">
-<meta property="og:description" content="クレジットマスター攻撃を、ショップのサーバーで止める。セキュリティ・チェックリストの申告にも役立つ、日本の WooCommerce ショップのための決済ガード。">
+<meta property="og:description" content="クレジットマスター攻撃を、ショップのサーバーで止める。カード会社への申告書の「脆弱性対策」まで埋める、日本の WooCommerce ショップのための決済ガード。">
 <meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og.png">
 <meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/">
 <link rel="icon" href="img/icon.png">
@@ -123,7 +123,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<span class="kicker">WooCommerce 用・CAPTCHA なし</span>
 			<h1>クレジットマスター攻撃を、<br>ショップのサーバーで<wbr>止める。</h1>
 			<p class="lead">盗んだカード番号をボットが何百回も試す「カードテスト攻撃」。Kessai Guard（決済ガード）は、そのリクエストを WooCommerce が注文を作る前、カード会社に照会が行く前に止めます。本物のお客様には何も見せません。</p>
-			<p>守りの中心はすべて<strong>無料版</strong>です。注文の確認や独自ルール、ログインの2段階認証まで必要なお店には <strong>Pro</strong> があります。</p>
+			<p>攻撃を止める守りはすべて<strong>無料版</strong>です。<strong>Pro</strong> は、カード会社に出す申告書の「脆弱性対策」（管理画面のアクセス制限・公開されてはいけないファイル・改ざんと既知の脆弱性・決済画面の改ざん検知）まで埋め、申告書の回答案を作ります。</p>
 			<div class="cta-row">
 				<a class="btn btn-main" href="#free">無料版を入れる</a>
 				<a class="btn btn-sub" href="#trial">Pro を14日間 無料で試す</a>
@@ -184,8 +184,8 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<p>IP アドレスを毎回変える分散型の攻撃は、お店全体の数字にしか表れません。決済の失敗が急に増え、しかも大半が失敗しているとき、攻撃モードが自動で始まり、攻撃が続くあいだ3段階で守りを強めます。</p>
 				<ul>
 					<li>セールで普段どおりにカードが断られるだけの状態とは区別します</li>
-					<li>攻撃が始まったらメールでお知らせ</li>
-					<li>緊急解除のボタンもあります</li>
+						<li>攻撃が始まったとき、収まったときにメールでお知らせ（収まったときは、続いた時間と止めた件数つき）</li>
+						<li>緊急解除のボタンもあります。手動でオンにした攻撃モードは、24時間（変更可）で自動的にオフになります</li>
 				</ul>
 			</div>
 			<figure><div class="shot"><img src="img/free-attack.webp" alt="攻撃モードがオンになったダッシュボード" loading="lazy"></div><figcaption class="cap">攻撃モード中の表示</figcaption></figure>
@@ -213,7 +213,8 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<div>
 				<h3>6. お店に合わせて、ボタン1つで設定</h3>
 				<p>「標準・慎重・厳しめ」の3段階と、6種類のお店（物販、デジタル商品・チケット・ギフトカード、定期購入、法人向け、家電、宿泊・旅行予約）から選ぶと、すべての上限がまとめて決まります。</p>
-				<p>ほかにも：止めずに記録だけする「様子見モード」、クーポンの総当たりとカートの買い占め対策、ログインと会員登録の回数制限、ヘルスチェック、設定のバックアップ。</p>
+				<p>有効化したあとは、3つの質問（お店の種類・通知先と試しのメール・いま攻撃を受けているか）に答えるだけで初期設定が終わります。</p>
+					<p>ほかにも：断られた決済の理由（残高不足・セキュリティコード違いなど）を出さず、すべて同じ文言で表示する設定、止めずに記録だけする「様子見モード」、クーポンの総当たりとカートの買い占め対策、ログインと会員登録の回数制限、ヘルスチェック、設定のバックアップ。</p>
 			</div>
 			<figure><div class="shot"><img src="img/free-settings.webp" alt="設定画面の上部。お店の種類と強さを選ぶかんたん設定" loading="lazy"></div><figcaption class="cap">かんたん設定</figcaption></figure>
 		</div>
@@ -233,18 +234,85 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<tbody>
 				<tr><td>不審な IP アドレスからのアクセスを制限する</td><td>回数を超えた IP アドレスの自動締め出し、ブロックリスト、攻撃モード<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
 				<tr><td>同じ会員によるカード情報の入力回数を制限する</td><td>顧客アカウント・メールアドレス・ブラウザごとの決済の回数制限<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
-				<tr><td>決済エラーの理由を画面に出さない</td><td>今後の版で対応予定</td></tr>
+				<tr><td>決済エラーの理由を画面に出さない</td><td>断られた決済を、理由を出さずにすべて同じ文言で表示（設定でオン。従来の購入手続き・ブロックの購入手続き・注文の支払いページ）<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
 				<tr><td>3D セキュアなどの本人確認</td><td>3D セキュアそのものは決済代行会社の機能です。Pro はリスクの高い注文にメールでの6桁コードを求めたり、WooPayments・Stripe の 3D セキュアの結果を読み取って利用率を集計したりできます<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span></td></tr>
 				<tr><td>カードの有効性確認の回数を制限する</td><td>決済の試行と失敗の回数制限。上限を超えたリクエストは、カード会社に照会が行く前に止めます<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
 			</tbody>
 		</table>
 		</div>
-		<p style="margin-top:16px">不正ログイン対策（ログイン時の回数制限・新しいネットワークからのログイン通知・2段階認証など）も、回数制限は無料版、2段階認証とログインコードは Pro で行えます。</p>
+		<p style="margin-top:16px">申告書には、⑤のほかに「脆弱性対策」の ①〜④ もあります。こちらは <a href="#site">Pro のサイトの守り</a>で埋められます。</p>
+			<p>不正ログイン対策（ログイン時の回数制限・新しいネットワークからのログイン通知・2段階認証など）も、回数制限は無料版、2段階認証とログインコードは Pro で行えます。</p>
 		<p class="note">申告の書き方や、どの対策で足りるかは、決済代行会社とカード会社の判断によります。ご契約先の案内をご確認ください。<span class="src">参考：<a href="https://www.cardservice.co.jp/info/guide/pdf/securityguide3_csv.pdf">クレジットマスター対策の例（別紙）</a></span></p>
 	</div>
 </section>
 
-<section>
+<section id="site">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro</span>
+		<h2>申告書の「脆弱性対策」を、Pro が埋めます</h2>
+		<p>カード会社や決済代行会社に出す「ECサイトのセキュリティ対策実施状況申告書」では、クレジットマスター対策（⑤）のほかに、①〜④の脆弱性対策も聞かれます。Pro の「サイトの守り」は、プラグインでできることを設定し、残りを毎週自動で点検して、申告書の順に回答案を作ります。</p>
+
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th style="min-width:9em">申告書【2】(1)<br>脆弱性対策</th><th>Kessai Guard でできること</th></tr></thead>
+			<tbody>
+				<tr><td>① システム管理画面のアクセス制限と管理者の ID／パスワード管理</td><td>スタッフ用の秘密のログインアドレス、管理画面を使える IP アドレスの制限、訪問者にユーザー名を見せない設定。お客様はこれまでどおりログインできます<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span><br>管理画面ログインの回数制限<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
+				<tr><td>② データディレクトリの露見に伴う設定不備への対策</td><td>公開されてはいけないファイル 27 種類（設定のバックアップ・ログ・データベースのダンプ・インストーラーの残りなど）を、攻撃者と同じように外から開けるか確かめます。見つかったファイルは削除ボタンで消せ、アップロードフォルダで PHP が動かないよう .htaccess で直せます（nginx のサーバーには追加するルールを表示）<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span></td></tr>
+				<tr><td>③ Web アプリケーションの脆弱性対策</td><td>既知の脆弱性があるプラグイン・テーマを毎週確認（公開データベース WPVulnerability のデータで照合）<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span></td></tr>
+				<tr><td>④ マルウェア対策としてのウイルス対策ソフトの導入、運用</td><td>WordPress 本体とプラグインのファイルを公式に公開されている版と照合し、改ざんと怪しいコードを毎週検査します。ウイルス対策ソフトの代わりではないので、サーバーのウイルスチェックの設定場所も案内します<span class="tag tag-pro" style="margin:0 0 0 6px">Pro</span></td></tr>
+				<tr><td>⑤ 悪質な有効性確認、クレジットマスターへの対策</td><td>回数制限・攻撃モード・決済エラーの理由を出さない設定<span class="tag tag-free" style="margin:0 0 0 6px">無料</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>1. 対策の状況がひと目で、申告書の回答案まで</h3>
+				<p>脆弱性対策の ①〜⑤ を項目ごとに「対応済み・未対応・要確認」で表示し、根拠（いつの検査で何が見つかったか）を添えます。「申告書の回答案」を開くと、申告書と同じ順に答えと根拠が並び、印刷や PDF 保存ができます。</p>
+				<p class="note">回答と提出はお店が行い、代わりの対策として認められるかはカード会社・決済代行会社が判断します。適合の証明ではありません。</p>
+			</div>
+			<figure><div class="shot"><img src="img/pro-site.webp" alt="サイトの守りタブ。脆弱性対策①〜⑤の項目ごとに対応状況と根拠が並ぶ" loading="lazy"></div><figcaption class="cap">サイトの守りタブ（見本の架空のお店）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. 決済画面の改ざんを、毎日見張る</h3>
+				<p>日本のネットショップから盗まれたカード情報の多くは、決済画面に仕込まれたコードで盗まれています。Pro は、決済画面がどのサイトからコードを読み込み、どこへデータを送っているかを、毎日サーバーから、そして実際のお客様のブラウザでも記録します。</p>
+				<ul>
+					<li>新しいサイトが現れたとき、有名なサービスに似せた名前のとき、スクリプトのファイルが更新なしに書き換わったときに、メール（と LINE・Chatwork・Webhook）でお知らせ</li>
+					<li>決済代行・計測・チャットなど、決済画面によく出る 145 の配信先に、何をするものかの説明を付けて表示。知らないものだけが目立ちます</li>
+					<li>自分で追加したものは「意図して追加したもの」で既知にできます</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/pro-site-watch.webp" alt="決済画面の見張り。新しく現れた知らないサイトと、Stripe.js・Google タグマネージャーなど把握済みのサイトの一覧" loading="lazy"></div><figcaption class="cap">知らない配信先が現れたところ（見本）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. 攻撃者の目でサイトを検査</h3>
+				<p>毎週、外からサイトを開き、ファイルを公開版と比べます。重大な問題が見つかったらメールでお知らせします。</p>
+				<ul>
+					<li>公開されてはいけないファイル（wp-config.php のバックアップ、デバッグログ、WooCommerce のログ、データベースのダンプ、開発用ツールの残りなど 27 種類）</li>
+					<li>アップロードフォルダで PHP が動くか</li>
+					<li>WordPress 本体とプラグインのファイルの改ざん、怪しいコード</li>
+					<li>既知の脆弱性があるプラグイン・テーマ、危ない設定（HTTPS なし、管理画面からのファイル編集、推測しやすいユーザー名など）</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/pro-site-scan.webp" alt="サイトの検査の結果。公開されてはいけないファイル、アップロードフォルダ、改ざん、怪しいコード、既知の脆弱性" loading="lazy"></div><figcaption class="cap">サイトの検査の結果（見本）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. サーバー会社 12社の設定手順</h3>
+				<p>国外からのアクセス制限・管理画面の IP 制限・Basic 認証・WAF・ウイルスチェックなど、サーバー側でしかできない対策もあります。その設定場所を、国内のサーバー会社 12社について、公式マニュアルへのリンクつきでまとめました。お使いのサーバーがわかるときは、その会社の手順を開いて表示します。</p>
+				<p class="note">エックスサーバー、シン・レンタルサーバー、XServerビジネス、ConoHa WING、ロリポップ!、ヘテムル、さくらのレンタルサーバ、お名前.com レンタルサーバー、mixhost、カラフルボックス、KAGOYA、ABLENET（2026年11月に各社のマニュアルで確認）</p>
+			</div>
+			<figure><div class="shot"><img src="img/pro-declaration.webp" alt="申告書の回答案。申告書の順に、脆弱性対策①〜⑤の答えと根拠が並ぶ" loading="lazy"></div><figcaption class="cap">申告書の回答案（印刷・PDF 保存ができます）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section class="soft">
 	<div class="wrap">
 		<span class="tag tag-pro">Pro</span>
 		<h2>Pro は「見る」から「動く」へ</h2>
@@ -299,14 +367,14 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<div>
 				<h3>5. レポートと通知</h3>
 				<p>保護の効果、攻撃ごとの始まりから終わりまでの経過、記録の多い IP アドレス、月ごとの不正被害の見込み額（ガイドラインの「不正顕在化加盟店」の目安 50万円を超えた月はメール）、3D セキュアの利用率。記録とガイドライン点検は CSV で書き出せます。</p>
-				<p>攻撃や保留の通知は Slack・Chatwork・Microsoft Teams・Discord・Webhook へ。攻撃が終わったときのまとめと、週ごとのまとめメールも届きます。攻撃のあとに残った未払いの注文は、まとめて片付けられます。</p>
+				<p>印刷や PDF 保存ができる<strong>月次レポート</strong>（止めた攻撃・不正被害・チャージバック・3D セキュア・ガイドライン点検）。攻撃や保留の通知は LINE・Slack・Chatwork・Microsoft Teams・Discord・Webhook へ。攻撃が終わったときのくわしいまとめと、週ごとのまとめメールも届きます。攻撃のあとに残った未払いの注文は、まとめて片付けられます。</p>
 			</div>
 			<figure><div class="shot"><img src="img/pro-reports.webp" alt="レポート画面" loading="lazy"></div><figcaption class="cap">レポート</figcaption></figure>
 		</div>
 	</div>
 </section>
 
-<section class="soft">
+<section>
 	<div class="wrap narrow">
 		<h2>無料版と Pro のちがい</h2>
 		<div class="tablewrap">
@@ -315,21 +383,26 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<tbody>
 				<tr><td>決済の試行・失敗の回数制限（IP・アカウント・メール・ブラウザ）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>CAPTCHA なしのブラウザチェック・罠の入力欄</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>攻撃モード（自動・3段階）と開始のメール</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>攻撃モード（自動・3段階）と、始まり・終わりのメール</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>ブロック画面、追加確認、Turnstile・reCAPTCHA・hCaptcha</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>クーポンの総当たり・カートの買い占め対策</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>ログイン・会員登録の回数制限</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>注文ごとのリスクスコア（日本の住所に対応）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>ダッシュボード・記録・ブロックリスト・ヘルスチェック</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>ガイドライン点検（印刷・PDF）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+					<tr><td>断られた決済の理由を出さない（すべて同じ文言で表示）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+					<tr><td>ガイドライン点検（印刷・PDF）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+					<tr><td>スタッフ用の秘密のログインアドレス・管理画面の IP 制限</td><td class="c no">－</td><td class="c yes">○</td></tr>
+					<tr><td>毎週のサイト検査（公開ファイル・改ざん・既知の脆弱性）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+					<tr><td>決済画面の改ざん検知（毎日・お客様のブラウザでも）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+					<tr><td>申告書の回答案・サーバー会社 12社の設定手順</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>点数に応じた保留・追加確認・メールコード・お断り</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>保留中の注文の一覧とワンクリックの判断</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>独自ルール・シャドーモード・購入数の制限</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>決済代行会社の判定・カード情報・3D セキュアの結果</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>チャージバックの証拠レポート・チャージバック率の警告</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>お客様アカウントの2段階認証・ログインコード</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>Slack・Chatwork などへの通知、攻撃が終わったときのまとめ、週ごとのまとめ</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>レポート（被害の見込み額・3D セキュア利用率）と CSV</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>LINE・Slack・Chatwork などへの通知、攻撃のくわしいまとめ、週ごとのまとめ</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>レポート（被害の見込み額・3D セキュア利用率）、月次レポート、CSV</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>攻撃後の未払い注文の片付け</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>メールでのサポート</td><td class="c no">－</td><td class="c yes">○</td></tr>
 			</tbody>
@@ -434,10 +507,11 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 		<h2>よくある質問</h2>
 		<details><summary>無料版だけでも守れますか？</summary><p>はい。回数制限・ブラウザチェック・攻撃モード・リスクスコア・ガイドライン点検は無料版の機能で、期限や件数の制限もありません。怪しい注文を自動で保留したい、お客様のログインに2段階認証を付けたい、という場合に Pro をお使いください。</p></details>
 		<details><summary>本物のお客様が止められてしまいませんか？</summary><p>入力の打ち間違いは数えない、会社や携帯回線のように1日に何件も支払いがある IP アドレスは自動で締め出さない、誤って止められた方には短い確認で再挑戦の道を残す、など、お客様を止めない作りにしています。心配なら、最初は「様子見モード」で、止めずに記録だけ取ることもできます。</p></details>
-		<details><summary>セキュリティ・チェックリストの申告に使えますか？</summary><p>⑤「クレジットマスター攻撃への対策」に挙がっている対策のうち、不審な IP アドレスの制限・カード情報の入力回数の制限・有効性確認の回数の制限を無料版で行えます。ガイドライン点検の画面で、ご自分の対策状況を一覧にして印刷できます。どの対策で足りるかの判断は、決済代行会社とカード会社によります。</p></details>
-		<details><summary>3D セキュアの代わりになりますか？</summary><p>なりません。3D セキュア（本人認証）は決済代行会社が提供するもので、ガイドラインでは原則として必須です。Kessai Guard は、カード会社に照会が行く前の段階でボットや総当たりを止める、3D セキュアとは別の守りです。両方を使ってください。</p></details>
+		<details><summary>セキュリティ・チェックリストの申告に使えますか？</summary><p>⑤「クレジットマスター攻撃への対策」に挙がっている対策のうち、不審な IP アドレスの制限・カード情報の入力回数の制限・有効性確認の回数の制限を無料版で行えます。決済エラーの理由を出さない設定も無料版にあります。ガイドライン点検の画面で、ご自分の対策状況を一覧にして印刷できます。申告書の「脆弱性対策」①〜④と申告書の回答案は Pro の「サイトの守り」で用意できます。どの対策で足りるかの判断は、決済代行会社とカード会社によります。</p></details>
+		<details><summary>サイトの守りは、セキュリティ診断やウイルス対策ソフトの代わりになりますか？</summary><p>なりません。Pro のサイト検査は、よく狙われる設定不備や改ざんを毎週自動で見つける簡易な検査です。専門業者による脆弱性診断や、サーバーのウイルスチェックの代わりにはなりません。申告書の回答案にも、そのとおりに書かれます。</p></details>
+			<details><summary>3D セキュアの代わりになりますか？</summary><p>なりません。3D セキュア（本人認証）は決済代行会社が提供するもので、ガイドラインでは原則として必須です。Kessai Guard は、カード会社に照会が行く前の段階でボットや総当たりを止める、3D セキュアとは別の守りです。両方を使ってください。</p></details>
 		<details><summary>どの決済サービスで使えますか？</summary><p>WooCommerce の購入手続きで動くので、決済サービスを問いません。従来の購入手続き・ブロックの購入手続き・注文の支払いページ・マイアカウントの支払い方法の追加を守ります。Pro の「決済代行会社の判定」の読み取りは WooPayments と WooCommerce Stripe Gateway に対応しています。</p></details>
-		<details><summary>外部にデータを送りますか？</summary><p>守りの判定はすべてお店のサーバーの中で行い、外部のサービスは使いません。データが外に出るのは、有効化のあとに Freemius へのオプトインを選んだときと、任意の CAPTCHA をオンにしたときだけです。お客様や注文のデータを Freemius に送ることはありません。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>守りの判定はすべてお店のサーバーの中で行い、外部のサービスは使いません。データが外に出るのは、有効化のあとに Freemius へのオプトインを選んだときと、任意の CAPTCHA をオンにしたときだけです。お客様や注文のデータを Freemius に送ることはありません。Pro のサイト検査は、入っているプラグイン・テーマの名前とバージョンを脆弱性の公開データベース WPVulnerability に問い合わせ、WordPress.org から公式のチェックサムを取得します（お客様や注文のデータは含みません）。通知は、ご自分で設定した LINE・Chatwork・Webhook などにだけ送ります。</p></details>
 		<details><summary>管理画面は日本語ですか？</summary><p>Pro は日本語の翻訳を同梱しています。無料版の日本語は WordPress 公式の翻訳として配信されます（配信が始まるまでは英語で表示されます）。</p></details>
 		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
 		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
