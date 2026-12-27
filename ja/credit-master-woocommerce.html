@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce でクレジットマスター攻撃を防ぐ｜起きること・損害・すぐやること</title>
+<meta name="description" content="WooCommerce のストアがクレジットマスター攻撃（カードテスト）を受けると何が起きるか、ストアが受ける損害、攻撃中にすぐやること（ゲスト購入の停止・Store API の回数制限・決済サービスへの連絡・成立した決済の返金）、ガイドラインの対策に沿った仕組みでの防ぎ方。プラグインなしでできることから順に。">
+<link rel="canonical" href="https://tystudio-jp.github.io/kessai-guard/ja/credit-master-woocommerce.html">
+<link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/kessai-guard/ja/credit-master-woocommerce.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Kessai Guard">
+<meta property="og:title" content="WooCommerce でクレジットマスター攻撃を防ぐ">
+<meta property="og:description" content="何が起きるか、ストアが受ける損害、攻撃中にすぐやること、仕組みで防ぐこと。プラグインなしでできることから順に。">
+<meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kessai Guard for WooCommerce。「クレジットマスター攻撃を、ストアのサーバーで止める。」の文字と、攻撃モード中のダッシュボードの画面">
+<meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/ja/credit-master-woocommerce.html">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--ink:#1d2327;--sub:#50575e;--line:#dcdcde;--bg:#ffffff;--soft:#f6f7f7;--accent:#0f6b5c;--accent-soft:#e8f4f1;--alert:#b32d2e;--alert-soft:#fcf0f1;--link:#1a56db}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.9;letter-spacing:.01em}
+a{color:var(--link)}
+img{max-width:100%;height:auto;display:block}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px}
+.topnav{display:flex;gap:16px;font-size:15px}
+article{max-width:740px;margin:0 auto;padding:40px 20px 56px}
+.meta{font-size:14px;color:var(--sub);margin:0 0 28px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.45;margin:0 0 14px;letter-spacing:.02em}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.5;margin:48px 0 14px}
+h3{font-size:19px;line-height:1.5;margin:28px 0 8px}
+p{margin:0 0 18px}
+ul,ol{padding-left:1.3em;margin:0 0 18px}
+li{margin-bottom:8px}
+.lead{font-size:18px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 22px}
+.box p:last-child,.box ol:last-child,.box ul:last-child{margin-bottom:0}
+.warn{background:var(--alert-soft);border-left:4px solid var(--alert);border-radius:6px;padding:14px 18px;margin:0 0 22px}
+.warn p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+.src{font-size:14px;color:var(--sub)}
+.sources li{font-size:15px}
+.product{border:2px solid var(--accent);border-radius:12px;padding:20px 22px;margin-top:48px}
+.product h2{margin-top:0}
+.product p:last-child{margin-bottom:0}
+footer.bottom{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--sub)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WooCommerce でクレジットマスター攻撃を防ぐ","inLanguage":"ja","datePublished":"2026-12-01","dateModified":"2026-12-28","url":"https://tystudio-jp.github.io/kessai-guard/ja/credit-master-woocommerce.html","image":"https://tystudio-jp.github.io/kessai-guard/img/og.png","author":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"},"publisher":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"}}</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><img width="256" height="256" src="../img/icon.png" alt="">Kessai Guard</a>
+		<nav class="topnav"><a href="../en/" hreflang="en" lang="en">English</a></nav>
+	</div>
+</header>
+
+<main>
+<article>
+	<h1>WooCommerce でクレジットマスター攻撃を防ぐ</h1>
+	<p class="meta">TYStudio ／ 2026年12月1日（12月28日更新） ／ 下に挙げた資料で確認しました</p>
+
+	<p class="lead">朝、注文一覧を開くと「失敗」の注文が何十件も並んでいて、どれにも「カードが拒否されました」というメモが付いている。WooCommerce のストアがクレジットマスター攻撃を受けたときの、よくある見え方です。</p>
+	<p>この記事では、何が起きているのか、ストアにどんな損害が出るのか、攻撃中にまず何をするか、そのあと仕組みでどう防ぐかを順に書きます。プラグインを入れなくてもできることから先に並べました。私たちはこの対策のプラグインを作っていますが、その紹介は最後の短い節だけです。</p>
+
+	<div class="box">
+		<p><strong>攻撃を受けているなら、まずこの4つ</strong></p>
+		<ol>
+			<li>安い商品・寄付の商品を一時的に非公開にする</li>
+			<li>ゲスト購入（会員登録なしの購入）を一時的に止める</li>
+			<li>WooCommerce の Store API の回数制限をオンにする（ブロックの購入手続きが対象）</li>
+			<li>決済サービスに連絡し、通ってしまった決済を確認して返金（取消）する</li>
+		</ol>
+	</div>
+
+	<h2>クレジットマスター攻撃で起きること</h2>
+	<p>クレジットカード・セキュリティガイドラインは、用語の説明で、クレジットマスターを「クレジットカード番号等の採番の規則性を悪用し、機械的にクレジットカード番号を生成すること。」としています。こうして作った番号や、漏えい・フィッシングで盗まれた番号が本当に使えるかを、EC サイトの決済で確かめる。これがクレジットマスター攻撃（海外では card testing、カードテスト）です。</p>
+	<p>Stripe の資料によると、使えると分かった番号は、別の加盟店で買い物に使われて現金に換えられたり、「確認済みのカード」として売られたりします。ストアは商品を盗まれるわけではなく、確認の道具として使われます。</p>
+	<p>WooCommerce では、たとえば次のように見えます。</p>
+	<ul>
+		<li>短い時間に「失敗」の注文が大量にできる。決済が拒否されたというメモが付いている</li>
+		<li>金額が小さい。いちばん安い商品や寄付の商品が狙われやすい</li>
+		<li>ゲスト購入で、名前やメールアドレスが機械的に作ったように見える</li>
+		<li>決済サービスの管理画面で、拒否された決済が急に増えている</li>
+	</ul>
+	<p>注文がほとんど増えないのに、新しい会員が次々に登録され、マイアカウントの「支払い方法」にカードが追加されていく、という静かな型もあります。Stripe の資料によると、カードの登録時に行われる確認は、ふつうカード会員の明細に出ないので、攻撃者に好まれます。</p>
+
+	<h3>購入手続きの画面を開かずに送ってくる</h3>
+	<p>攻撃のプログラムは、購入手続きの画面を開いてボタンを押すとは限りません。WooCommerce のブロックの購入手続きは裏で Store API という窓口を使っていて、<code>POST /wc/store/v1/checkout</code> に直接送れば、画面を一度も開かずに注文と決済を試せます。WooCommerce の開発者ブログ（2024年12月）は、ブロックの購入手続きを使っていないストアでも Store API が直接狙われていたこと、当時いくつかの CAPTCHA プラグインが Store API を守れていなかったことを伝えています（その後、修正版が出ています）。</p>
+	<p>購入手続きの画面に CAPTCHA を置いたのに止まらない、というときは、たいていこれが原因です。</p>
+
+	<h2>ストアが受ける損害</h2>
+	<p>失敗した注文そのものは、売上を失ったわけではありません。WooCommerce の資料も、失敗の注文は購入手続きの不具合でも売上の損失でもない、と書いています。損害は別のところに出ます。</p>
+	<ul>
+		<li><strong>通ってしまった決済が、あとでチャージバック（支払いの異議申し立て）になる。</strong>試された中には成功するカードもあり、本当のカード会員が気づけば不正利用として届け出ます。対応の手間と費用がかかります。</li>
+		<li><strong>決済の拒否率が上がる。</strong>Stripe の資料によると、拒否率が高いストアはカード会社やカードブランドからの評価が下がり、攻撃が終わったあとも、本物のお客様の決済が拒否されやすくなることがあります。</li>
+		<li><strong>手数料。</strong>契約によっては追加の手数料がかかることがあります（Stripe の資料は、オーソリ手数料がかかる料金プランや、チャージバックの手数料を例に挙げています）。不正な決済を返金しても、決済の手数料は戻らないことがあります（WooCommerce の資料）。</li>
+		<li><strong>サーバーの負担。</strong>大量のリクエストで、本物のお客様の買い物が重くなることがあります。</li>
+	</ul>
+	<p>日本の被害の規模は、ガイドライン 6.1版が日本クレジット協会の調査として、2025年のクレジットカード不正利用の被害額を約510.5億円、そのおよそ9割を EC 加盟店での「なりすまし」と書いています（クレジットマスターによるものだけの数字ではありません）。</p>
+	<p>そのため、ガイドラインは 6.0版（2025年3月公表）で、2025年4月から、EC 加盟店に「脆弱性対策」の1つとして<strong>悪質な有効性確認、クレジットマスターへの対策</strong>を求めています。対策の状況は、契約先のカード会社や決済サービスから求められたら、申告書で伝えます。書き方は<a href="checklist-5.html">別の記事</a>にまとめました。</p>
+
+	<h2>攻撃中にすぐやること</h2>
+	<p>1〜4は元に戻せます。攻撃が収まり、しっかりした対策が入ったら戻してください（5と6は、戻すものではありません）。WooCommerce の画面の名前は英語表示のものを添えています（日本語表示では訳が少し違うことがあります）。</p>
+
+	<h3>1. 安い商品・寄付の商品を一時的に非公開にする</h3>
+	<p>攻撃者は小さな金額で試したがります。WooCommerce の資料は、寄付や「価格は自由」の商品を最低金額なしで置かないこと、攻撃中は安い商品を非公開か購入できない状態にすることを勧めています。</p>
+
+	<h3>2. ゲスト購入を一時的に止める</h3>
+	<p>「WooCommerce → 設定 → アカウントとプライバシー（Accounts &amp; Privacy）」で、ゲスト購入の設定（英語表示では <em>Enable guest checkout (recommended)</em>）をオフにします。同じ画面のアカウント作成の設定（<em>Account creation</em>）で、購入手続き中に作る設定（英語表示では <em>During checkout</em>）もオフにします。オンのままだと、プログラムは購入手続きの画面の中でそのままアカウントを作って支払えます。こうすると、会員登録とログインを経ないと決済できなくなるので、プログラムにとって手間が増え、記録も追いやすくなります。Stripe の資料も、決済フォームにたどり着きやすいほど攻撃しやすい、と書いています。</p>
+	<p>会員登録を嫌うお客様は帰ってしまうので、続けるのは数時間から数日にとどめるのがよいと思います。会員登録そのものが大量に来ていないかも見てください。</p>
+
+	<h3>3. WooCommerce の Store API の回数制限をオンにする</h3>
+	<p>WooCommerce には Store API の回数制限が入っていますが、<strong>初期状態ではオフ</strong>です。対象は Store API だけです。従来の購入手続き（ショートコード）は Store API を通らないので、この設定では制限されません。従来の購入手続きのストアでは、ほかの手順で守ってください。</p>
+	<ul>
+		<li>コードなしでできる方法（WooCommerce 9.6 以降）：「WooCommerce → 設定 → 高度な設定（Advanced）→ 機能（Features）」で <em>Rate limiting Checkout block and Store API</em>（WooCommerce 11.3 の画面では <em>Rate limit Checkout</em>）をオンにします。注文の送信が 60秒に3回までに制限されます。</li>
+		<li>コードで設定する方法：<code>woocommerce_store_api_rate_limit_options</code> フィルターで、Store API への POST 全体に制限をかけられます。オンにしたときの既定は 10秒に25回です。</li>
+	</ul>
+	<p>数え方は、ログイン中ならユーザーごと、そうでなければ IP アドレスごとです。Cloudflare などのプロキシの後ろにあるサイトでは、プロキシ対応（<code>proxy_support</code>）をオンにしないと、本物のお客様がまとめて同じ相手に見えて止められることがあります。WooCommerce の開発者ブログも、回数制限で攻撃はすぐに遅くなるが、完全には防げない、と書いています。</p>
+
+	<h3>4. カードの追加が狙われているなら、保存したカードでの支払いを止める</h3>
+	<p>注文ではなくマイアカウントでのカード追加が狙われている場合、WooCommerce の資料は、決済方法の設定で <em>Enable payments via saved cards</em>（保存したカードでの支払い）を、対応していれば一時的にオフにすることを勧めています。</p>
+
+	<h3>5. 決済サービスに連絡する</h3>
+	<p>攻撃が続いているうちに連絡します。WooCommerce の資料は、決済サービスにアカウントのセキュリティを強めてもらい、不正対策の設定を一緒に見直すよう勧めています。聞いておきたいのは次のようなことです。</p>
+	<ul>
+		<li>決済サービスの側で、攻撃を止めたり確認を強めたりできるか</li>
+		<li>不正な試行の手数料を返してもらえるか</li>
+		<li>ストアとして、何をいつまでに報告すればよいか</li>
+	</ul>
+	<p>決済サービスの「リンク型」（お客様が決済サービスのサイトに移動してカード番号を入れる方式）を使っている場合、カードが試されるのは決済サービスの画面の上です。ストアのサイトでできることは限られるので、なおさら早めに相談してください。</p>
+
+	<h3>6. 通ってしまった決済を確認して、返金（取消）する</h3>
+	<p>WooCommerce の資料が「いちばん大事」としている手順です。攻撃のあった時間帯の注文を見直し、不正と思われる成功した決済は、急いで返金します。放っておくとチャージバックになります。</p>
+	<ul>
+		<li>その時間帯の注文は、確認が済むまで発送しない</li>
+		<li>不正なアカウントに登録されたカードで、決済をやり直さない（Stripe の資料は、攻撃と同じことをくり返すことになると注意しています）</li>
+		<li>失敗の注文をまとめて消す前に、時間帯といくつかの注文番号を控えておく。決済サービスに聞かれることがあります</li>
+	</ul>
+
+	<div class="warn">
+		<p><strong>IP アドレスを1つずつブロックしても、たいてい追いつきません。</strong>攻撃者はリクエストごとに IP アドレスを変えてきます。Stripe の資料も、IP アドレスのような1つの手がかりだけに頼るファイアウォールの規則では、たいてい防ぎきれない、と書いています。</p>
+	</div>
+
+	<h2>仕組みで防ぐ</h2>
+	<p>攻撃中の応急処置には、売上を減らすもの（ゲスト購入の停止、商品の非公開）が含まれます。長く続けるなら、本物のお客様を通しつつ、プログラムだけを止める仕組みに置き換えます。</p>
+	<p>ガイドラインの別紙a「EC加盟店におけるセキュリティ対策一覧」（1.1版、2026年3月）は、クレジットマスター対策として次の5つを挙げ、少なくとも1つを行うよう求めています。WooCommerce での実現のしかたを並べました。</p>
+	<div class="tablewrap">
+	<table>
+		<thead><tr><th style="min-width:7em">対策（別紙a の No.）</th><th>WooCommerce での実現のしかた</th></tr></thead>
+		<tbody>
+			<tr><td>不審な IP アドレスからのアクセス制限（No.13）</td><td>サーバー会社の WAF や国外アクセス制限（海外に売らないなら効果が大きい）。回数を超えた IP アドレスを自動で締め出すプラグイン。</td></tr>
+			<tr><td>同一アカウントからの入力制限（No.14）※</td><td>会員やメールアドレスごとに、決済の回数を数えて制限する仕組み。WooCommerce 本体の回数制限は IP アドレスかユーザーごとの数え方です。</td></tr>
+			<tr><td>オーソリ（カード会社への与信の確認）が拒否されたときに、エラー内容を表示しない（No.15）※</td><td>「残高不足」「セキュリティコード違い」などの理由を出さず、同じ文言にする。カードの入力欄が決済サービスの枠の中にある場合は、その枠の中の表示も確かめます。</td></tr>
+			<tr><td>本人認証（No.16）</td><td>EMV 3D セキュアや SMS 通知など。3D セキュアは決済サービスの機能で、ガイドラインでは原則として導入が必須です。</td></tr>
+			<tr><td>有効性確認の回数制限（No.17）</td><td>決済の試行と失敗の回数制限。カードの登録（支払い方法の追加）も数える。</td></tr>
+		</tbody>
+	</table>
+	</div>
+	<p class="src">※ 別紙a では、No.14 と No.15 の対策項目の名前はどちらも「有効なカード会員データの漏えい対策」です。表の名前は、それぞれの説明欄の言葉から取りました。</p>
+	<p>あわせて、Stripe の資料は次のような制限を重ねることを勧めています。1つのアカウントに追加できるカードの数、1つの IP アドレスから作れる会員の数、同じ商品の購入回数、決まったソフトウェア名を名乗るリクエストの除外。そして CAPTCHA を使うなら、カードを確かめられるすべてのリクエストで、サーバー側で検証することです。</p>
+	<p class="src">別紙a には、ほかにも決済時の対策として、スロットリング（同じ IP アドレスからのリクエスト数の制限）、カード登録のやり直し回数の制限、同じカード番号での連続した試行の検知などが並んでいます。カード番号そのものを見て判断する対策は、決済サービスの側の仕事です。</p>
+
+	<div class="product">
+		<h2>Kessai Guard でできること</h2>
+		<p>私たちの WordPress プラグイン Kessai Guard（決済ガード）は、上の表のうち、上限に達した IP アドレスへの追加確認とブロックリスト（No.13 の一部。設定で自動の締め出しにもできます。国単位の遮断はしません）、会員・メールアドレス・ブラウザごとの決済の回数制限、エラー理由を出さない設定、決済の試行と失敗の回数制限を、無料版で行います。従来の購入手続き、ブロックの購入手続きと Store API、注文の支払いページ、マイアカウントの支払い方法の追加を守り、ふだんのお客様に CAPTCHA は出しません。止めてしまったお客様は、画面に出る参照番号で調べて解除できます。攻撃中なら、入れたあとに管理画面に出る質問（画面の文言のまま引用します）「今まさに、決済に失敗した注文や偽の注文が大量に届いていますか ?」で「はい、今すぐ攻撃モードを開始する」を選ぶと、すぐに攻撃モードになります。</p>
+		<p>これらがガイドラインの対策に当たると認められるかは、契約先のカード会社・決済サービスの判断です。また、動作はテスト用の代用の決済方法で確かめたもので、Stripe・WooPayments・PayPal や国内の決済サービスのプラグインを含め、本物の決済サービスでの確認は（テスト環境も含めて）まだです。3D セキュアの代わりにはならず、リンク型の決済画面で起きることは見えません。<a href="../">くわしい説明はこちら</a>。</p>
+	</div>
+
+	<h2>出典</h2>
+	<ul class="sources">
+		<li>クレジット取引セキュリティ対策協議会「<a href="https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.1_published.pdf">クレジットカード・セキュリティガイドライン【6.1版】</a>」（2026年3月）。用語「クレジットマスター」、1-2-2（被害額）、5-2-2-1 c（脆弱性対策⑤）、5-3-3-1（2025年4月からの脆弱性対策）</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/pdf/supporting_document_a.pdf">EC加盟店におけるセキュリティ対策一覧 1.1版</a>」（附属文書20 別紙a、2026年3月）</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.0_revisionpoint.pdf">6.0版 改訂ポイント</a>」（2025年3月）</li>
+		<li>WooCommerce「<a href="https://woocommerce.com/document/how-do-i-prevent-and-respond-to-card-testing-attacks/">How do I prevent and respond to card testing attacks?</a>」</li>
+		<li>WooCommerce「<a href="https://woocommerce.com/document/configuring-woocommerce-settings/accounts-and-privacy/">Accounts and privacy settings</a>」</li>
+		<li>WooCommerce 開発者向け文書「<a href="https://developer.woocommerce.com/docs/apis/store-api/rate-limiting/">Store API rate limiting</a>」</li>
+		<li>WooCommerce 開発者ブログ「<a href="https://developer.woocommerce.com/2024/12/18/card-testing-attacks-and-the-store-api/">Card testing attacks and the Store API</a>」（2024年12月18日）</li>
+		<li>Stripe「<a href="https://docs.stripe.com/disputes/prevention/card-testing?locale=ja-JP">カードテスティングの被害を防ぐ</a>」</li>
+	</ul>
+	<p class="src">設定の名前と既定の数値は、2026年12月1日時点の各資料によります（リンクは12月28日に確かめ直しました）。WooCommerce の新しい版で変わることがあります。</p>
+</article>
+</main>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>Kessai Guard ／ 制作：<a href="https://tystudio-jp.github.io/#who">TYStudio</a> ／ <a href="../">Kessai Guard のご案内</a> ／ <a href="checklist-5.html">セキュリティ・チェックリスト⑤の書き方</a></p>
+		<p>TYStudio のほかのプラグイン：<a href="https://tystudio-jp.github.io/eigyo-calendar/">営業日カレンダー Pro</a> ／ <a href="https://tystudio-jp.github.io/eigyo-guard/">営業メールガード（Contact Form 7 の営業メール対策）</a> ／ <a href="https://tystudio-jp.github.io/shohizei-navi/">TY 消費税ナビ Pro</a> ／ <a href="https://tystudio-jp.github.io/">製品の一覧</a></p>
+		<p>WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。</p>
+	</div>
+</footer>
+
+</body>
+</html>

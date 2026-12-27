@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Card Testing &amp; Fake Orders on WooCommerce | Kessai Guard</title>
+<meta name="description" content="Stop card testing before it reaches your payment gateway. No CAPTCHA for regular shoppers, and customers stopped by mistake are easy to release. Free edition.">
+<link rel="canonical" href="https://tystudio-jp.github.io/kessai-guard/en/">
+<link rel="alternate" hreflang="en" href="https://tystudio-jp.github.io/kessai-guard/en/">
+<link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/kessai-guard/">
+<link rel="alternate" hreflang="x-default" href="https://tystudio-jp.github.io/kessai-guard/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:site_name" content="Kessai Guard">
+<meta property="og:title" content="Kessai Guard for WooCommerce – stop card testing at the checkout">
+<meta property="og:description" content="Stops card testing bots on your own server, before WooCommerce asks your gateway about the card. No CAPTCHA for regular customers. Free edition on WordPress.org.">
+<meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kessai Guard for WooCommerce: “Stop card testing on your checkout.” next to the plugin’s dashboard during an attack">
+<meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#0f6b5c; --accent-ink:#ffffff; --accent-soft:#e8f4f1;
+	--warm:#fff4e5; --warm-ink:#8a4b00; --alert:#b32d2e; --alert-soft:#fcf0f1; --link:#1a56db;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.7}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px}
+.brand small{font-weight:400;color:var(--sub);font-size:13px}
+.topnav{display:flex;align-items:center;gap:16px;font-size:15px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 22px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(.92)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-small{padding:8px 14px;font-size:14px}
+.note{font-size:15px;color:var(--sub)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(28px,5.4vw,42px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.3;margin:0 0 20px;letter-spacing:-.005em}
+h3{font-size:20px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}
+ul{padding-left:1.2em}
+li{margin-bottom:6px}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:6fr 5fr}}
+.hero .lead{font-size:19px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+@media(max-width:400px){.kicker{font-size:13px;padding:3px 10px}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 8px}
+.urgent{background:var(--alert-soft);border-left:4px solid var(--alert);border-radius:6px;padding:12px 16px;margin:18px 0 0;font-size:16px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:800px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card h3{font-size:18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card.stop{border-left:4px solid var(--accent)}
+.card.nostop{border-left:4px solid #8c8f94}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.feature{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
+.feature:first-of-type{border-top:0}
+@media(min-width:860px){.feature{grid-template-columns:5fr 6fr;gap:36px}}
+.feature ul{margin:0 0 12px}
+figure{margin:0}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+td.c,th.c{text-align:center;white-space:nowrap}
+.yes{color:var(--accent);font-weight:700}
+.no{color:#8c8f94}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:16px}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--accent)}
+.plan h3{margin-bottom:4px}
+.plan .who{font-size:14px;color:var(--sub);margin-bottom:14px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.price b{font-size:24px}
+.price span.y{font-size:13px;color:var(--sub);display:block}
+.plan .btns{margin-top:auto;display:grid;gap:8px;padding-top:14px}
+.trialbox{background:var(--accent-soft);border:1px solid #b5dcd3;border-radius:12px;padding:24px}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p,details ul{margin:12px 0 0}
+.src{font-size:14px;color:var(--sub)}
+.readmore{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.readmore{grid-template-columns:1fr 1fr}}
+.readmore a{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff;text-decoration:none;color:var(--ink)}
+.readmore a b{display:block;color:var(--link)}
+.readmore a span{font-size:15px;color:var(--sub)}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
+@media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kessai Guard","alternateName":"TYStudio Kessai Guard","description":"A WordPress plugin that stops card testing on WooCommerce on your own server, before your payment gateway is asked about the card.","url":"https://tystudio-jp.github.io/kessai-guard/en/","image":"https://tystudio-jp.github.io/kessai-guard/img/og-en.png","inLanguage":"en","applicationCategory":"SecurityApplication","operatingSystem":"WordPress","softwareRequirements":"WordPress 6.5 or later, PHP 7.4 or later, WooCommerce 9.0 or later","downloadUrl":"https://wordpress.org/plugins/tystudio-kessai-guard/","publisher":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/en/"},"offers":[{"@type":"Offer","name":"Free edition","price":"0","priceCurrency":"USD","url":"https://wordpress.org/plugins/tystudio-kessai-guard/"},{"@type":"AggregateOffer","name":"Pro, yearly","lowPrice":"39","highPrice":"149","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/en/#price"},{"@type":"AggregateOffer","name":"Pro, lifetime","lowPrice":"79","highPrice":"299","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/en/#price"}]}</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img width="256" height="256" src="../img/icon.png" alt="">Kessai Guard<small>by TYStudio</small></a>
+		<nav class="topnav">
+			<a href="../" hreflang="ja" lang="ja">日本語</a>
+			<a class="btn btn-main btn-small" href="#free">Get the free edition</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<span class="kicker">For WooCommerce · No CAPTCHA for shoppers</span>
+			<h1>Stop card testing before it reaches your payment gateway.</h1>
+			<p class="lead">In a card testing attack, a bot pushes stolen card numbers through your checkout to find out which ones still work. Kessai Guard stops those requests on your own server, before WooCommerce hands the order to your gateway. Your regular customers don't see a CAPTCHA or a puzzle; a visitor who reaches a limit gets a short check.</p>
+			<p>The core protection (the rate limits, the browser check and attack mode) is in the <strong>free edition</strong>, with no time limit and no usage cap. <strong>Pro</strong> adds order rules, such as a minimum order total during attacks or a cap on checkout requests per email address, and acts on the risk score: it can ask for a code before payment, refuse the order, or hold a paid order for review.</p>
+			<div class="cta-row">
+				<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition</a>
+				<a class="btn btn-sub" href="#trial">Try Pro free for 14 days</a>
+			</div>
+			<p class="urgent"><strong>Under attack right now?</strong> Install the free edition and answer “Yes, switch attack mode on now” to the setup question “Is your store receiving a wave of failed or fake orders right now?”. Attack mode switches on at once, at level 1, for 24 hours (<a href="#manual">how that differs from automatic attack mode</a>). Then read <a href="card-testing-first-hour.html">what to do in the first hour</a>.</p>
+		</div>
+		<figure>
+			<div class="shot"><img width="1280" height="900" src="../img/en/dashboard.webp" alt="Kessai Guard dashboard: protection status, attack mode, and the counts of payment attempts, failed payments, blocked requests and lockouts"></div>
+			<figcaption class="cap">The free edition's dashboard during an attack (demo store, made-up data)</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>What card testing looks like, and what it costs you</h2>
+		<p>Card testers buy lists of stolen card numbers, or generate them, and use a small store's checkout to find the live ones. They usually try small amounts, so cardholders are less likely to notice and report them.</p>
+		<p>The signs are hard to miss once you know them:</p>
+		<ul>
+			<li>A sudden pile of orders with the status <em>Failed</em>, each with a note that the card was declined</li>
+			<li>Many small orders under odd names or throwaway email addresses, often guest orders</li>
+			<li>A spike of declines or errors in your payment provider's dashboard</li>
+		</ul>
+		<p>The failed orders are not lost sales. The damage comes from elsewhere: some cards go through and turn into disputes; a high decline rate makes card issuers wary of your genuine payments, even after the attack stops; and there can be extra fees. Stripe mentions authorization fees on some pricing plans and dispute fees, and WooCommerce notes that your provider may not return the transaction fees when you refund a fraudulent payment. Stripe also notes that disputes from card testing can put a business into a card network's monitoring program.</p>
+		<p class="src">Sources: <a href="https://woocommerce.com/document/how-do-i-prevent-and-respond-to-card-testing-attacks/">WooCommerce: preventing and responding to card testing attacks</a> · <a href="https://docs.stripe.com/disputes/prevention/card-testing">Stripe: card testing</a></p>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow">
+		<h2>Why a CAPTCHA on the checkout page often isn't enough</h2>
+		<p>A bot doesn't need to load your checkout page. WooCommerce's block checkout talks to the <strong>Store API</strong>, and <code>POST /wc/store/v1/checkout</code> can be called directly by a script, even on stores that still use the classic checkout. In December 2024 WooCommerce's developer blog reported attacks that went straight for the Store API, and that some CAPTCHA plugins did not protect it at the time (those plugins have since been patched).</p>
+		<p>There are more doors than the checkout, too:</p>
+		<ul>
+			<li><strong>Add payment method</strong> in My account: a fake account can test cards one after another without placing any order</li>
+			<li><strong>Gateway requests that run before an order exists</strong>, such as the request WooCommerce PayPal Payments sends to create a PayPal order</li>
+			<li>The <strong>pay-for-order page</strong> of an existing order</li>
+		</ul>
+		<p>Blocking IP addresses one by one doesn't hold either: a serious attack rotates its address with every request. Stripe's guidance says the same: a simple filter on a single signal such as the IP address usually isn't enough on its own. A CAPTCHA still helps, but only if it is checked on the server for every request that can test a card.</p>
+		<p class="src">Sources: <a href="https://developer.woocommerce.com/2024/12/18/card-testing-attacks-and-the-store-api/">WooCommerce Developer Blog: Card testing attacks and the Store API</a> · <a href="https://docs.stripe.com/disputes/prevention/card-testing">Stripe: card testing</a></p>
+	</div>
+</section>
+
+<section id="free" class="soft">
+	<div class="wrap">
+		<span class="tag tag-free">Free edition</span>
+		<h2>What the free edition guards</h2>
+		<p>No trial period, no cap on requests or orders. Install it, activate it, answer four setup questions, and the checkout is protected with the standard settings.</p>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th>Where card testers come in</th><th>Guarded</th></tr></thead>
+			<tbody>
+				<tr><td>Classic checkout (shortcode)</td><td class="yes">Yes</td></tr>
+				<tr><td>Block checkout and the Store API checkout routes, including requests wrapped in a <code>/wc/store/v1/batch</code> call</td><td class="yes">Yes</td></tr>
+				<tr><td>Pay-for-order page</td><td class="yes">Yes</td></tr>
+				<tr><td>Add payment method (My account)</td><td class="yes">Yes</td></tr>
+				<tr><td>Gateway requests made before an order exists: <code>ppc-create-order</code> (WooCommerce PayPal Payments) and <code>wc_stripe_create_and_confirm_setup_intent</code> (WooCommerce Stripe Gateway). You can add the AJAX actions of other gateways by name.</td><td class="yes">Yes</td></tr>
+				<tr><td>Login and registration forms (My account and the WordPress login page)</td><td class="yes">Yes</td></tr>
+				<tr><td>Coupon and gift code guessing, and adding a product to the cart again and again (classic and block cart)</td><td class="yes">Yes</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="note"><strong>Requirements:</strong> WordPress 6.5 or later, PHP 7.4 or later, WooCommerce 9.0 or later. Tested up to WordPress 7.2 and WooCommerce 11.4.</p>
+		<p class="note">How we have tested it so far: the classic and block checkouts, using a stand-in test payment method that succeeds or fails depending on the card number. Where the plugin touches a payment plugin (the two gateway requests above, and in Pro the data read from WooPayments and the Stripe Gateway), it was built to match that plugin's source code. We have not yet tried it with any real payment service, Stripe, WooPayments and PayPal included, not even in their test modes. So this page does not claim that any of them is “supported”.</p>
+
+		<h3 style="margin-top:36px">What it does not stop</h3>
+		<div class="grid2">
+			<div class="card nostop">
+				<h3>Payment pages hosted by your provider</h3>
+				<p>If your gateway sends shoppers to the provider's own payment page, the card is typed and tried there, not on your site. Kessai Guard still limits how often orders can be placed on your store, but it cannot see what happens on the provider's page. Stopping card testing there is the provider's job.</p>
+			</div>
+			<div class="card nostop">
+				<h3>A real browser, going slowly</h3>
+				<p>Someone who uses a real browser and stays under the limits looks like a customer to any rate limit. The free risk score points out patterns (several email addresses from one network, several buyers at one address), but the free edition never stops an order because of its score. Keep 3-D Secure and your gateway's own fraud screening on.</p>
+			</div>
+			<div class="card nostop">
+				<h3>The first few failures</h3>
+				<p>Limits need something to count. A visitor is stopped after the third failed payment, and attack mode needs a burst of failures or lockouts to start. Expect a handful of failed orders before the defenses close.</p>
+			</div>
+			<div class="card nostop">
+				<h3>A script that does the calculation</h3>
+				<p>The browser check and the extra check make each attempt cost more. They don't prove that a person is present, and a determined script can do the math too. If payments keep failing after the extra check, you get an email that suggests adding a CAPTCHA to it. Cloudflare Turnstile, reCAPTCHA and hCaptcha are built in as options.</p>
+			</div>
+			<div class="card nostop">
+				<h3>Express payment buttons: not tested yet</h3>
+				<p>We have not yet tested Apple Pay, Google Pay or PayPal buttons with live providers. If you rely on them, start in “Watch only” mode and watch the log.</p>
+			</div>
+		</div>
+
+		<p style="margin-top:28px"><a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition on WordPress.org</a></p>
+		<p class="note">Or search for “Kessai Guard” under Plugins → Add New in your WordPress admin. WooCommerce must be active.</p>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<h2>Built so it doesn't block your real customers</h2>
+		<p>An anti-fraud plugin that turns away paying customers costs you sales. These are the rules Kessai Guard follows to avoid that.</p>
+		<div class="grid2">
+			<div class="card">
+				<h3>Typos don't count</h3>
+				<p>A checkout sent back for a missing or invalid field is not counted as a payment attempt. A customer who mistypes a ZIP code isn't punished for it.</p>
+			</div>
+			<div class="card">
+				<h3>Typing someone's email isn't enough to lock them out</h3>
+				<p>A request that never gets as far as a payment isn't counted against the email address or user name typed into it, and an email address typed at checkout is never locked out by itself, since anyone can type someone else's. The owner of an account can still log in from a network they used before while somebody else is guessing its password.</p>
+			</div>
+			<div class="card">
+				<h3>Shared connections aren't locked out</h3>
+				<p>Customers on one mobile network or office connection can share an IP address. On a new installation an IP address alone is never locked out: a visitor who reaches its limit gets the short extra check. You can switch IP lockouts on. Stores updated from 1.1.3 or earlier keep them and see a choice on the dashboard.</p>
+			</div>
+			<div class="card">
+				<h3>A way back in one click</h3>
+				<p>A shopper who is stopped at a limit sees a short check: one button, then a calculation in the browser. One check covers one payment (you can set 2 or 3). After three declined payments that followed a check, that browser has to wait. Nothing they typed is lost.</p>
+			</div>
+			<div class="card">
+				<h3>The browser check backs off when it would hurt</h3>
+				<p>During an attack the browser pass is required, except when your own paying customers are seen to arrive without one: if the store accepted at least 10 orders in the last 7 days (orders that reached processing, completed or on hold, cash on delivery and bank transfer included) and more than 1 in 10 of them came without a pass, the pass is not required. If you take orders from an app or a headless storefront, set “Check that it is a real browser” to “Never”.</p>
+			</div>
+			<div class="card">
+				<h3>It never stops a sale by itself</h3>
+				<p>If the plugin itself runs into an error on the way to a payment, the order goes through as if the plugin weren't there, and the admin page tells you what happened. The same goes for a database that can't be read or written. Shop managers and administrators who are logged in are not checked (a setting you can turn off), so test it logged out or in another browser.</p>
+			</div>
+		</div>
+		<div class="card stop" style="margin-top:20px">
+			<h3>“I can't check out.” Look it up by number</h3>
+			<p>A refusal shows the customer a reference number, such as 7KQ4-M2XD. Enter it on the dashboard to read what was stopped, when and why, then press “Release now”. A logged-in customer who has paid before can also be kept clear of the limits for 90 days. If the cause is something a release can't lift, such as your own blocklist, the page says so.</p>
+			<p>The dashboard also lists regular customers who were stopped in the last 7 days, and an email, at most one a day, names those who didn't buy within 24 hours.</p>
+		</div>
+		<p style="margin-top:20px">Not sure yet? Start in <strong>Watch only</strong> mode: everything that would have been stopped is logged, and nothing is stopped. If real customers are caught during an attack, “Release everyone” on the dashboard switches attack mode off and pauses detection for 6 hours.</p>
+	</div>
+</section>
+
+<section class="soft" id="how">
+	<div class="wrap">
+		<h2>How it works</h2>
+		<p>Each protected request passes through the checks in order of cost: bot signals, the blocklist and current lockouts, a flood limit, the payment limits, the browser pass, and any rules added by Pro or other plugins. The numbers below are the defaults of the “Standard” preset for a store selling physical goods. Every one of them can be changed.</p>
+
+		<div class="feature">
+			<div>
+				<h3>1. Limits that don't rely on the IP address alone</h3>
+				<p>A “visitor” is counted four ways at once: by IP address, by customer account, by email address and by store session. Rotating the IP address alone doesn't reset the count.</p>
+				<div class="tablewrap">
+				<table>
+					<thead><tr><th>What is counted</th><th>Default limit</th></tr></thead>
+					<tbody>
+						<tr><td>Payment attempts per visitor</td><td>5 in 10 minutes</td></tr>
+						<tr><td>Failed payments per visitor</td><td>3 in 15 minutes</td></tr>
+						<tr><td>Different email addresses from one IP address</td><td>4 in 10 minutes</td></tr>
+						<tr><td>Checkout requests of any kind (flood ceiling)</td><td>30 in 5 minutes</td></tr>
+						<tr><td>Calls to protected gateway endpoints</td><td>12 in 10 minutes</td></tr>
+						<tr><td>Failed logins (per account and per visitor)</td><td>10 in 15 minutes</td></tr>
+						<tr><td>Registrations</td><td>3 in 60 minutes</td></tr>
+					</tbody>
+				</table>
+				</div>
+				<p>A customer account that reaches a limit is locked out for 30 minutes. Each repeat within a day makes the lockout four times longer (2 hours, then 8), up to 24 hours, never for good. A browser session is refused until its count falls below the limit. An IP address alone leads to the extra check, unless you switch IP lockouts on. After three failed payments from one address within an hour, the next payment from it has to wait: 5 minutes at first, at most 15.</p>
+				<p>Only one payment of an order runs at a time, and an order that has already been paid isn't sent to your gateway again.</p>
+				<p>Quick setup has three presets (Standard, Cautious, Strict) and six kinds of store. “Digital goods, tickets, gift cards”, for example, tightens the defaults to 4 attempts and 2 failures.</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="../img/en/settings.webp" alt="Quick setup: Standard, Cautious and Strict protection, and six kinds of store such as physical goods, digital goods and subscriptions" loading="lazy"></div><figcaption class="cap">Quick setup sets every limit in one step</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. A browser check without a CAPTCHA</h3>
+				<p>On shop, product, cart, checkout and account pages, a small script (about 52 KB, about 15 KB compressed, no framework) solves a proof-of-work puzzle in the background and receives a signed <strong>browser pass</strong>. A pass is valid for 30 minutes and 5 uses, and is tied to the visitor's IP address. A script that posts straight to the checkout has no pass.</p>
+				<p>Normally the puzzle is light (12 bits). During an attack, and in the extra check, it is harder (16 bits by default). We measured that on December 17, 2026 in Chromium with the CPU slowed to a quarter: 90% of waits were under half a second.</p>
+				<p>Two cheaper signals catch the simplest bots first: the software name a request announces (for example a command-line HTTP client), and a hidden trap field on the classic checkout, the pay-for-order page and the login and registration forms.</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="../img/en/log.webp" alt="Activity log: each entry gives the time and the reason in a sentence" loading="lazy"></div><figcaption class="cap">The activity log says why, in a sentence. Search it by the start of an IP address or email address (demo store)</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. Attack mode, with three defense levels</h3>
+				<p>An attack that changes its address with every request only shows in store-wide numbers. Attack mode starts by itself when, within 5 minutes, the store sees any of these:</p>
+				<ul>
+					<li>10 failed payments, while at least 30% of payment attempts are failing. A busy sale with the usual share of declined cards doesn't trigger it.</li>
+					<li>3 visitors locked out, or stopped at the limit of failed payments</li>
+					<li>10 payment attempts without a browser pass (only once the store has accepted at least 10 orders in the last 7 days, cash on delivery and bank transfer included, and no more than 1 in 10 of them came without a pass)</li>
+				</ul>
+				<p>It also starts when 10 payments within an hour fail after the extra check, and at least half of such payments are failing.</p>
+				<p><strong>Level 1, alert:</strong> the attempt limit is halved, one fewer failure is allowed, and checkout requests need a browser pass.<br>
+				<strong>Level 2, reinforced:</strong> the attempt limit is a quarter of normal, two fewer failures (never below 2).<br>
+				<strong>Level 3, lockdown:</strong> every order needs the short extra check. It is off in the Standard preset and on in Strict.</p>
+				<p>If the attack continues, the level goes up one step every 10 minutes. Attack mode stays on for 60 minutes after the last burst, then comes down one level at a time. You get an email when it starts and another when it ends, with how long it lasted and what was stopped. A long attack brings another email after 6, 24 and 72 hours.</p>
+				<p id="manual"><strong>Switched on by hand</strong> (on the dashboard, where you pick level 1, 2 or 3, or by answering “Yes” to the setup question about an ongoing attack, which starts it at level 1), attack mode works differently: it stays at the level it started at, doesn't step up by itself, sends no emails, and switches itself off after 24 hours unless you switch it off sooner. While it is on, automatic detection waits; once you switch it off (with the button, not “Release everyone”), detection works again with its levels and emails.</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="../img/en/dashboard.webp" alt="Dashboard card showing attack mode at level 1, with the trigger and the time it switches off, plus a button to switch it off" loading="lazy"></div><figcaption class="cap">The dashboard says what started attack mode and when it ends</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. A risk score for every order</h3>
+				<p>Every order placed through the checkout gets a score from 0 to 100 with its reasons in plain words, on the order and in the orders list: several email addresses from one network, several buyers shipping to one address, a billing country that doesn't match the shipping country (or the country of the IP address, if you have set up WooCommerce's geolocation database), and more. Orders that share details are linked to each other. The review band starts at 40 and the high band at 70; you can change both, and the points of every reason.</p>
+				<p>The free edition shows the score. It never holds or stops an order because of it. That's what Pro is for.</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="../img/en/order.webp" alt="Order screen with the Kessai Guard box showing the risk score and its reasons" loading="lazy"></div><figcaption class="cap">The score on the order screen</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>5. No hints for card testers, and care with visitor addresses</h3>
+				<ul>
+					<li><strong>Same message for every decline</strong> (optional): “insufficient funds” and “wrong security code” tell a script which numbers are real. With this on, every declined payment shows one message you choose, on the classic checkout, the block checkout and the pay-for-order page. It replaces the decline messages that WooCommerce shows and the Store API returns; a message shown by your payment provider's own script, for example inside its card field, stays as it is, so check it on your checkout.</li>
+					<li><strong>Behind Cloudflare or another proxy,</strong> a self-test checks once a day how visitors reach your store. An address in a header can be made up, so only addresses the plugin could check are ever locked out. A secret header, with instructions for Cloudflare, CloudFront and your own proxy, lets it check them all.</li>
+					<li><strong>Readable reasons</strong> in the log, the order notes and the orders list. Shoppers are never shown the limits.</li>
+				</ul>
+			</div>
+			<div class="card">
+				<h3>Also in the free edition</h3>
+				<ul>
+					<li>Dashboard with counts for 24 hours, 7, 30 or 90 days</li>
+					<li>Blocklist, and a search of current lockouts to release one or many at once</li>
+					<li>Health check: email delivery, and whether a page cache is serving the browser check</li>
+					<li>A line in wp-config.php that stops the plugin if you can't get into the admin</li>
+					<li>Export and import of settings and the blocklist</li>
+					<li>WP-CLI commands</li>
+					<li>Several alert recipients, a log kept up to 365 days</li>
+					<li>Multisite: each site keeps its own settings and data</li>
+					<li>Hooks for developers to add rules and reasons</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="privacy">
+	<div class="wrap narrow">
+		<h2>Privacy and outside services</h2>
+		<p><strong>The protection itself runs on your server.</strong> No outside service takes part in checking a request. In the free edition, data leaves your site in only three cases, and all three are your choice:</p>
+		<ul>
+			<li><strong>Freemius opt-in.</strong> After activation, a screen asks whether you want to share some data with Freemius, the service that handles the Pro edition's licenses. You can press “Skip”; nothing is sent and the plugin works the same. If you opt in, your site sends your WordPress user's first name, last name and email, the site's address and title, its WordPress and PHP versions and language, the plugin's version and status, and the installed plugins and themes. You can opt out later. No data about your shoppers or orders is ever sent to Freemius.</li>
+			<li><strong>Optional CAPTCHA.</strong> Off by default. If you switch on Cloudflare Turnstile, Google reCAPTCHA v2 or hCaptcha, only shoppers who are asked for the extra check see the widget. Their browser loads the widget from that service, which receives their IP address and browser details as with any web request; your server then sends the widget's token, your secret key and the shopper's IP address to the service to check the token. If the service is down, the built-in check decides, so customers are not locked out.</li>
+			<li><strong>Address lists of CDNs.</strong> A button fetches the current official list of Cloudflare, AWS CloudFront or Fastly. The request carries no data about your store, shoppers or orders; the service sees your server's IP address and the plugin's name and version.</li>
+		</ul>
+		<p>Cookies: <code>chkw_pass</code> holds the signed browser pass, and <code>chkw_verify</code> is set after the extra check. Neither contains personal data. Device recognition (off by default) adds <code>chkw_dev</code>, a random ID kept for a year on cart, checkout and account pages.</p>
+		<p>The log keeps the IP address and billing email of blocked requests and failed payments for 7 days by default (1 to 365, your choice). It can remove those two values earlier and keep the entry, and it is connected to WordPress's personal data export and erasure tools.</p>
+			<p><strong>Pro adds these outside connections:</strong> it contacts Freemius for the license and for updates; its alerts go only to the services you set up yourself (a webhook address you enter, such as one from Slack, Discord or Microsoft Teams, or Chatwork or LINE); and its weekly site inspection downloads the official checksums of WordPress and its plugins from WordPress.org, which gets the name and version of each plugin. Only after an administrator agrees on the screen does it also ask the WPVulnerability database (wpvulnerability.net) about the installed plugins and themes; it sends their folder names, not their versions. No data about your shoppers or orders is sent to Freemius or WPVulnerability.</p>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>Free and Pro</h2>
+		<p>Pro is a separate plugin that contains the whole free edition. Activating Pro stops the free edition and keeps its settings and records. Everything in the free column stays free.</p>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th></th><th class="c">Free</th><th class="c">Pro</th></tr></thead>
+			<tbody>
+				<tr><td>Payment limits per IP address, account, email and session</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Browser check without a CAPTCHA, trap field</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Attack mode with three levels, and emails when it starts, ends or drags on</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Block checkout, Store API, pay-for-order, add payment method, gateway endpoints</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Look up and release a stopped customer by reference number</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>One payment of an order at a time</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Self-test for stores behind Cloudflare or another proxy</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Extra check for shoppers who reach a limit; optional Turnstile, reCAPTCHA or hCaptcha</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Same message for every declined payment</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Coupon guessing and cart flooding limits; login and registration limits</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Risk score with reasons on every order</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Dashboard, log, blocklist, health check, backup, WP-CLI</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+				<tr><td>Order rules: a minimum order total (during attacks or always), refusing disposable email addresses, accepted or refused billing countries, a cap on checkout requests per email address</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Act on the score: extra check before payment, refuse, or hold a paid order before it ships</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Review list of held orders with one-click decisions (held orders are never refunded or canceled automatically)</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Six-digit code by email for risky orders</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>WooPayments and Stripe Gateway data in the score: their risk level, 3-D Secure result, foreign or prepaid card, one card under several emails</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Dispute evidence report per order, dispute ratio warning (disputes recorded from WooPayments, the Stripe Gateway and KOMOJU)</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Custom rules, shadow mode to try a rule first, purchase limits per customer</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Two-step login with an authenticator app, login codes by email</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Alerts to Slack, Discord, Teams, Chatwork, LINE or a webhook; weekly summary; monthly report</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Site security: secret login address for staff, weekly site inspection, watch over the scripts the checkout page loads</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Clean-up of the unpaid orders an attack leaves behind, by hand or once a day (automatic clean-up is off by default; paid orders are never touched)</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+				<tr><td>Support</td><td class="c">Forum</td><td class="c yes">Email</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="note">The data Pro reads from WooPayments and the WooCommerce Stripe Gateway was mapped from those plugins' source code. From the KOMOJU plugin, Pro reads only the dispute notices it receives, and the names KOMOJU gives those notices have not been confirmed. None of this has been tried with real payments yet, not even in test modes.</p>
+	</div>
+</section>
+
+<section id="trial">
+	<div class="wrap narrow">
+		<div class="trialbox">
+			<h2>Try Pro free for 14 days</h2>
+			<p>No card needed: an email address and your name are enough. You'll get a download link and a license key by email. Upload the Pro ZIP under Plugins → Add New → Upload Plugin and activate it; the free edition steps aside and your settings carry over.</p>
+			<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?trial=free">Start the free trial</a></p>
+			<p class="note">If you don't buy, the Pro features stop at the end of the trial and you're back to the free protection. Your settings stay, so buying later picks up where you left off. Nothing is charged automatically.</p>
+		</div>
+	</div>
+</section>
+
+<section id="price" class="soft">
+	<div class="wrap">
+		<h2>Pricing</h2>
+		<p>Pay yearly or once. Prices are in US dollars.</p>
+		<div class="plans">
+			<div class="plan pop">
+				<h3>1 site</h3>
+				<div class="who">One store</div>
+				<div class="price"><div>Yearly<span class="y">renews each year</span></div><div><b>$39</b></div></div>
+				<div class="price"><div>Lifetime<span class="y">pay once</span></div><div><b>$79</b></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=1&amp;billing_cycle=lifetime">Buy lifetime</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=1&amp;billing_cycle=annual">Buy yearly</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>5 sites</h3>
+				<div class="who">Several stores</div>
+				<div class="price"><div>Yearly</div><div><b>$79</b></div></div>
+				<div class="price"><div>Lifetime</div><div><b>$159</b></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=5&amp;billing_cycle=lifetime">Buy lifetime</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=5&amp;billing_cycle=annual">Buy yearly</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>Unlimited sites</h3>
+				<div class="who">Agencies and developers</div>
+				<div class="price"><div>Yearly</div><div><b>$149</b></div></div>
+				<div class="price"><div>Lifetime</div><div><b>$299</b></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=unlimited&amp;billing_cycle=lifetime">Buy lifetime</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?licenses=unlimited&amp;billing_cycle=annual">Buy yearly</a>
+				</div>
+			</div>
+		</div>
+		<ul class="note" style="margin-top:18px">
+			<li>Full refund within 14 days of purchase, no questions asked.</li>
+			<li>Pro features stop when a yearly license ends. You're reminded before that; the free protection and your settings stay (<a href="#expire">details</a>).</li>
+			<li>Lifetime licenses do not end, and include future versions at no extra cost.</li>
+			<li>Payment is handled by Freemius, Inc. (USA), the reseller of record, by card or PayPal.</li>
+		</ul>
+	</div>
+</section>
+
+<section id="faq">
+	<div class="wrap narrow">
+		<h2>Questions store owners ask</h2>
+		<details><summary>My payment processor suspended (or warned) me because of card testing. Can this get my account back?</summary><p>No plugin can do that; only your processor can. What helps is to stop the attack quickly, refund the fraudulent payments that went through, and show the processor what you changed. Install the free edition, answer “Yes” to the question about an ongoing attack, and keep the dashboard and activity log as a record of what was stopped and why. Our <a href="card-testing-first-hour.html">first-hour guide</a> walks through the rest, including what to ask your processor.</p></details>
+		<details><summary>I have hundreds of failed orders. Will this remove them?</summary><p>The free edition stops new ones; it doesn't delete existing orders. Blocked requests never reach your gateway, so they don't add new failed orders (a few may still appear before the limits close). Pro has a clean-up tool for the unpaid orders an attack leaves behind; it never touches paid ones. Before deleting anything, check for payments that went through and refund them.</p></details>
+		<details><summary>I added a CAPTCHA and it still happens. Why?</summary><p>Most likely the attack doesn't go through the page that shows the CAPTCHA. Scripts can post to the Store API checkout, the add payment method form or a gateway endpoint directly. A CAPTCHA only helps where it is verified on the server, for every request that can test a card. Kessai Guard checks all of those routes on the server, and you can keep your CAPTCHA: it can be shown to the shoppers who are asked for the extra check.</p></details>
+		<details><summary>Does it work with Stripe or PayPal?</summary><p>The checkout protection runs before WooCommerce calls any gateway, so it doesn't depend on which one you use. Out of the box it also guards one request each of WooCommerce PayPal Payments (<code>ppc-create-order</code>) and the WooCommerce Stripe Gateway (<code>wc_stripe_create_and_confirm_setup_intent</code>) that run before an order exists. We took those from the gateways' source code and tested the behavior with a stand-in test gateway; we have not yet tried them with real Stripe or PayPal payments, not even in test mode. Payment pages hosted by the provider are outside what the plugin can see.</p></details>
+		<details><summary>Does it work with the block checkout?</summary><p>Yes. The Store API checkout routes behind the block checkout are guarded, including requests wrapped in a batch call.</p></details>
+		<details><summary>My site is behind Cloudflare. Is that a problem?</summary><p>No. A self-test finds out how visitors reach your store and shows the result on the “Health and backup” tab, with one question if it can't tell. Until you set up the secret header described there, visitors behind the proxy are never locked out by address: those who reach a limit get the extra check. If a page cache serves the pages, the health check tests whether the browser check is still answered fresh.</p></details>
+		<details><summary>Should I also turn on WooCommerce's own Store API rate limiting?</summary><p>You can, though we haven't tested the two together yet. WooCommerce's built-in limit covers the Store API only (the block checkout), not the classic checkout, and counts requests per IP address (or per logged-in user). Kessai Guard guards both checkouts, counts per account, email and session as well, counts failed payments separately, and reacts to store-wide bursts.</p></details>
+		<details><summary>Will customers ever see a challenge?</summary><p>In normal operation, no. A short extra check (one button and a calculation in the browser, not a picture puzzle) appears when an IP address, a whole network or an email address reaches a limit, when an account or address is locked out, after a declined payment that followed a check, for every shopper at the highest defense level (off in the Standard preset), and in Pro for orders with a high risk score or by a rule. It makes automated attempts more expensive; it doesn't prove that a person is present.</p></details>
+		<details><summary>We take orders from an app or a headless storefront.</summary><p>Those clients can't run the browser check. Set “Check that it is a real browser” to “Never”. The limits per customer account and browser session, and attack detection by failed payments, keep working. The extra check isn't offered then, because it also runs in the browser: a locked-out visitor waits for the lockout to end.</p></details>
+		<details><summary>Does it slow the site down?</summary><p>The script is about 52 KB (about 15 KB when your server compresses it) and loads only on shop, product, cart, checkout and account pages. A visitor's browser fetches a pass once every 30 minutes, with one request that isn't cached. Limits are counted in a dedicated database table.</p></details>
+		<details><summary>Does it replace 3-D Secure or my gateway's fraud tools?</summary><p>No. Keep them on. Kessai Guard keeps automated requests away from your gateway; it doesn't decide whether a particular card or customer is genuine.</p></details>
+		<details id="expire"><summary>What happens when a Pro yearly license ends?</summary><p>Pro features stop when a yearly license ends, when a free trial ends, or when a license is refunded. Lifetime licenses do not end.</p><p>Before that, Kessai Guard reminds you in the dashboard and by email 30, 14, 7 and 1 days before, and on the day (a trial: 7 and 1 days before, and on the day; with automatic renewal: once, 7 days before).</p><p>When Pro stops, the free protection keeps running, login protection is switched off (you can still sign in with your password), and your Pro settings are kept. Renew, and Pro starts again.</p></details>
+		<details><summary>What happens to my data if I delete the plugin?</summary><p>Nothing is deleted unless you tick “Delete all Kessai Guard data when the plugin is deleted” in the settings. With it ticked, the settings, blocklist, log, statistics and what the plugin noted on orders are removed. The orders themselves stay.</p></details>
+	</div>
+</section>
+
+<section class="soft" id="japan">
+	<div class="wrap narrow">
+		<h2>For stores in Japan</h2>
+		<p>Kessai Guard was built in Japan, where the Credit Card Security Guidelines (version 6.1, March 2026) ask online merchants to take measures against card testing (“credit master” attacks) and, when asked, to declare them to their acquirer or payment service provider. The free edition includes a self-check against those guidelines, and the risk score understands Japanese addresses. It is an aid for your own review, not a certificate of compliance. Details are on the <a href="../" hreflang="ja" lang="ja">Japanese page</a>.</p>
+		<figure><div class="shot"><img width="1280" height="900" src="../img/en/guideline.webp" alt="Guideline check tab listing the measures of the Japanese guidelines with their status" loading="lazy"></div><figcaption class="cap">Guideline check (shown when the admin language is Japanese or the store is located in Japan). The checklist itself is in Japanese, like the guidelines it follows.</figcaption></figure>
+	</div>
+</section>
+
+<section id="contact">
+	<div class="wrap narrow">
+		<h2>Contact</h2>
+		<ul>
+			<li><strong>Using the free edition:</strong> ask in the <a href="https://wordpress.org/support/plugin/tystudio-kessai-guard/">WordPress.org support forum</a>.</li>
+			<li><strong>Questions before you buy:</strong> use our <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoTh2E6F-90EY7L_IXq_YaSnYkKIc6aOFOYyereqdNgl5Qhg/viewform">contact form</a>. The form's labels are in Japanese (we're a small studio in Japan), but write in English and we'll answer in English, usually within three business days.</li>
+			<li><strong>Pro and trial users:</strong> reply to the email you received when you signed up.</li>
+		</ul>
+		<h3 style="margin-top:28px">Further reading</h3>
+		<div class="readmore">
+			<a href="card-testing-first-hour.html"><b>Card testing on WooCommerce: what to do in the first hour</b><span>Steps you can take right away, with or without a plugin.</span></a>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow" style="text-align:center">
+		<h2>Start with the free edition today.</h2>
+		<p>Try Pro for 14 days when you need it. No card required.</p>
+		<div class="cta-row" style="justify-content:center">
+			<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition</a>
+			<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44988/plan/79319/?trial=free">Try Pro free for 14 days</a>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<div class="sticky"><div class="wrap"><a class="btn btn-main btn-small" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Free edition</a><a class="btn btn-sub btn-small" href="#trial">Try Pro</a></div></div>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>Kessai Guard · made by <a href="https://tystudio-jp.github.io/en/">TYStudio</a> · <a href="../" hreflang="ja" lang="ja">日本語</a></p>
+		<p>Other plugins by TYStudio: <a href="https://tystudio-jp.github.io/eigyo-calendar/" hreflang="ja">Eigyo Calendar (business day calendar, page in Japanese)</a> · <a href="https://tystudio-jp.github.io/eigyo-guard/" hreflang="ja">Eigyo Guard (sales message filter for Contact Form 7, page in Japanese)</a> · <a href="https://tystudio-jp.github.io/shohizei-navi/" hreflang="ja">TYStudio Japan Invoice &amp; Consumption Tax (page in Japanese)</a> · <a href="https://tystudio-jp.github.io/en/">All products</a></p>
+		<p>Pro is sold by Freemius, Inc. (USA) as reseller of record. All stores and data in the screenshots are made up. WordPress is a trademark of the WordPress Foundation; WooCommerce is a trademark of Automattic Inc.</p>
+	</div>
+</footer>
+
+</body>
+</html>

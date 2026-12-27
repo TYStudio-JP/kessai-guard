@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ・チェックリスト⑤（クレジットマスター対策）の書き方｜申告書とガイドライン6.1版</title>
+<meta name="description" content="カード会社・決済サービスに出す申告書（セキュリティ・チェックリスト）の⑤「悪質な有効性確認、クレジットマスターへの対策」の書き方。ガイドライン6.1版と別紙a の対策 No.13〜17 の中身、申告書（例）での答え方、書く前に控えておくこと、WooCommerce での手段を、一次資料に沿って整理します。">
+<link rel="canonical" href="https://tystudio-jp.github.io/kessai-guard/ja/checklist-5.html">
+<link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/kessai-guard/ja/checklist-5.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Kessai Guard">
+<meta property="og:title" content="セキュリティ・チェックリスト⑤（クレジットマスター対策）の書き方">
+<meta property="og:description" content="申告書の⑤で何を聞かれているか、別紙a の対策 No.13〜17、書く前に控えておくこと。判断はカード会社・決済サービスが行う前提で、一次資料に沿って整理しました。">
+<meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kessai Guard for WooCommerce。「クレジットマスター攻撃を、ストアのサーバーで止める。」の文字と、攻撃モード中のダッシュボードの画面">
+<meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/ja/checklist-5.html">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--ink:#1d2327;--sub:#50575e;--line:#dcdcde;--bg:#ffffff;--soft:#f6f7f7;--accent:#0f6b5c;--accent-soft:#e8f4f1;--alert:#b32d2e;--alert-soft:#fcf0f1;--warm:#fff4e5;--warm-ink:#8a4b00;--link:#1a56db}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.9;letter-spacing:.01em}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px}
+.topnav{display:flex;gap:16px;font-size:15px}
+article{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+.meta{font-size:14px;color:var(--sub);margin:0 0 28px}
+h1{font-size:clamp(24px,4.8vw,34px);line-height:1.5;margin:0 0 14px;letter-spacing:.02em}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.5;margin:48px 0 14px}
+h3{font-size:19px;line-height:1.5;margin:28px 0 8px}
+p{margin:0 0 18px}
+ul,ol{padding-left:1.3em;margin:0 0 18px}
+li{margin-bottom:8px}
+.lead{font-size:18px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 22px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.caution{background:var(--warm);border-left:4px solid var(--warm-ink);border-radius:6px;padding:14px 18px;margin:0 0 22px}
+.caution p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+td.n{white-space:nowrap;font-weight:700}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+.memo{font-size:14px;line-height:1.8;background:#fff;border:1px dashed #a7aaad;border-radius:8px;padding:14px 16px;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mark{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.m-yes{background:var(--accent-soft);color:var(--accent)}
+.m-part{background:#ececec;color:#3c434a}
+.m-no{background:var(--alert-soft);color:var(--alert)}
+.src{font-size:14px;color:var(--sub)}
+.sources li{font-size:15px}
+footer.bottom{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--sub)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"セキュリティ・チェックリスト⑤（クレジットマスター対策）の書き方","inLanguage":"ja","datePublished":"2026-12-01","dateModified":"2026-12-28","url":"https://tystudio-jp.github.io/kessai-guard/ja/checklist-5.html","image":"https://tystudio-jp.github.io/kessai-guard/img/og.png","author":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"},"publisher":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"}}</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><img width="256" height="256" src="../img/icon.png" alt="">Kessai Guard</a>
+		<nav class="topnav"><a href="../en/" hreflang="en" lang="en">English</a></nav>
+	</div>
+</header>
+
+<main>
+<article>
+	<h1>セキュリティ・チェックリスト⑤（クレジットマスター対策）の書き方</h1>
+	<p class="meta">TYStudio ／ 2026年12月1日（12月28日更新） ／ ガイドライン 6.1版・別紙a 1.1版・申告書（例）1.1版で確認</p>
+
+	<p class="lead">決済サービスから「セキュリティ・チェックリスト」や「申告書」の提出を求められ、⑤の「悪質な有効性確認、クレジットマスターへの対策」で手が止まった方に向けた記事です。何を聞かれているのか、どんな対策が挙がっているのか、書く前に何を確かめておくかを、一次資料に沿って整理します。</p>
+
+	<div class="caution">
+		<p><strong>最初にお断り。</strong>申告の内容で足りるかどうかを判断するのは、契約先のカード会社（アクワイアラー）と決済サービスです。この記事は申告の準備のための整理で、「これを入れれば適合する」「審査に通る」というものではありません。契約先から独自の様式や案内が来ている場合は、そちらに従ってください。</p>
+	</div>
+
+	<h2>「チェックリスト」と「申告書」は、いまは同じものを指すことが多い</h2>
+	<p>名前が何通りもあって混乱しやすいので、先に整理します。</p>
+	<ul>
+		<li>以前は「セキュリティ・チェックリスト」（ガイドラインの附属文書21、第3版まで）という資料がありました。ガイドライン 6.1版の改訂ポイントの附属文書一覧では、これは<strong>2025年3月に廃版</strong>とされています。</li>
+		<li>いまの資料は、附属文書20「EC加盟店におけるセキュリティ対策 導入ガイド」と、その別紙です。対策の一覧が<strong>別紙a</strong>「EC加盟店におけるセキュリティ対策一覧」、申告の様式の見本が<strong>別紙c</strong>「ECサイトのセキュリティ対策実施状況申告書（例）」です。どちらも 2026年3月に 1.1版が出ています。</li>
+		<li>決済サービスによっては、いまもこの申告を「セキュリティ・チェックリスト」と呼んでいます。この記事の題名もそれに合わせました。</li>
+	</ul>
+	<p>以下、「⑤」は申告書（例）の【2】(1) 脆弱性対策の⑤を指します。</p>
+
+	<h2>⑤で求められていること</h2>
+	<p>ガイドライン 6.0版（2025年3月公表）で、2025年4月から、EC加盟店の指針対策に「EC加盟店のシステム及びWebサイトの『脆弱性対策』の実施」が加わりました。中身は次の①〜⑤で、<strong>すべて</strong>講じることになっています。</p>
+	<ol>
+		<li>システム管理画面のアクセス制限と管理者の ID／パスワード管理</li>
+		<li>データディレクトリの露見に伴う設定不備への対策</li>
+		<li>Web アプリケーションの脆弱性対策</li>
+		<li>マルウェア対策としてのウイルス対策ソフトの導入、運用</li>
+		<li>悪質な有効性確認、クレジットマスターへの対策</li>
+	</ol>
+	<p>⑤について、ガイドライン 6.1版（5-2-2-1 c）は、別紙aの「1.脆弱性対策」⑤に載っている対策を<strong>1つ以上</strong>実施する、としています。背景として、盗まれた番号やクレジットマスターで作った番号を EC 加盟店で試す手口が続いていること、その試し方は本物のカード会員の入力と比べて速さや連続性がはっきり違うので、ストアの側でも早く見つけて止められる、という考え方が書かれています。</p>
+
+	<h3>別紙a に挙がっている5つの対策</h3>
+	<p>別紙a（1.1版）の「1.脆弱性対策」では、⑤の対策として No.13〜17 が並び、「いずれか必須」とされています。説明は要約です。</p>
+	<div class="tablewrap">
+	<table>
+		<thead><tr><th>No.</th><th style="min-width:7em">対策</th><th>別紙a の説明（要約）</th></tr></thead>
+		<tbody>
+			<tr><td class="n">13</td><td>不審な IP アドレスからのアクセス制限</td><td>不審な IP アドレスからのアクセスを制限する。海外からの攻撃が多いので、海外からのアクセスが要らなければ遮断する。</td></tr>
+			<tr><td class="n">14</td><td>同一アカウントからの入力制限※</td><td>同じアカウントからの入力を制限する。</td></tr>
+			<tr><td class="n">15</td><td>エラー内容の非表示※</td><td>オーソリ（カード会社への与信の確認）が拒否されたとき、エラーの内容が分からないように表示しない。</td></tr>
+			<tr><td class="n">16</td><td>本人認証</td><td>EMV 3D セキュアや SMS 通知など、本人認証ができる対策を行う。</td></tr>
+			<tr><td class="n">17</td><td>有効性確認の回数制限</td><td>有効性確認の回数に制限を設けるなどの対策を行う。</td></tr>
+		</tbody>
+	</table>
+	</div>
+	<p class="src">※ 別紙a では、No.14 と No.15 の対策項目の名前はどちらも「有効なカード会員データの漏えい対策」です。表の名前は、それぞれの説明欄の言葉から取りました。</p>
+	<p class="src">別紙a の「2.EMV 3-Dセキュア」と「4.決済時・決済後の対策」の一覧には、不正手口別の「クレジットマスターによる悪質な有効性確認」の列があり、2. では EMV 3D セキュアに、4. ではスロットリング、CAPTCHA などの Bot 対策、エラー表示の制限、カード登録のやり直し回数の制限、同じカード番号での連続試行の検知（ベロシティチェック）などに印が付いています（「3.不正ログイン対策」の一覧には、この列はありません）。ただし⑤の申告で示された選択肢は、上の No.13〜17 です。</p>
+
+	<h2>申告書（例）での答え方</h2>
+	<p>別紙c の申告書（例）1.1版では、【2】(1) 脆弱性対策に①〜⑤が並び、①〜⑤が<strong>すべて導入されていることを確かめたうえで</strong>、まとめて1つ、「準拠している」か「準拠できていない」かを選ぶ形になっています。⑤だけを単独で答える欄ではありません。⑤が整っていても、①〜④のどれかが欠けていれば「準拠している」とは答えられません。</p>
+	<p>様式には、「準拠できていない」とした場合の欄に「是正対応が必要です」という注記が付いています。新規の申し込みでは必要な対策がすべてできていることを確かめて申込書類と一緒に、既存の加盟店は完了の報告として出す流れです。</p>
+	<p>契約先によっては、独自の画面や様式で、⑤に当たる対策を具体的に選ばせたり書かせたりすることがあります。その場合も、下の「控え」があれば迷わず書けます。</p>
+
+	<h2>書く前に、ストアの控えを作っておく</h2>
+	<p>申告書には一言しか書かなくても、聞かれたときに説明できる控えを残しておくと安心です。特に、カード会社・決済サービスから問い合わせがあったときや、担当者や制作会社が変わったときに役立ちます。</p>
+	<ul>
+		<li><strong>どの対策か</strong>：別紙aの No.13〜17 のどれに当たると考えているか（複数でもよい）</li>
+		<li><strong>どこで行っているか</strong>：サーバー会社の WAF、プラグイン、決済サービスの機能、など</li>
+		<li><strong>どんな設定か</strong>：回数の上限、時間の長さ、対象の画面（従来の購入手続き・ブロックの購入手続き・カードの登録など）</li>
+		<li><strong>いつ、どう確かめたか</strong>：決済サービスのテスト環境とテスト用カードで、上限を超えたら止まること・エラーの理由が出ないことを、実際の画面で確かめた日（管理者でログインしたままだと、プラグインによっては止まりません。ログアウトするか、別のブラウザで試します）</li>
+		<li><strong>記録はどこにあるか</strong>：止めた記録（ログ）の見方と、残す期間</li>
+		<li><strong>だれが見直すか</strong>：設定を変えたとき・プラグインを更新したときに確かめ直す人</li>
+	</ul>
+	<p>控えの書き方の例です（数値は例で、ストアの設定に合わせて書きます）。</p>
+	<div class="memo">⑤ 悪質な有効性確認、クレジットマスターへの対策
+・No.17 有効性確認の回数制限：プラグイン「○○」で、決済の試行を10分間に5回、決済の失敗を15分間に3回までに制限。超えた接続元は30分間遮断。対象は従来・ブロックの購入手続き、注文の支払いページ、マイアカウントのカード追加
+・No.15 エラー内容の非表示：同プラグインの設定で、拒否の理由を出さず同じ文言を表示
+・No.13 不審な IP アドレスからのアクセス制限：レンタルサーバーの国外アクセス制限をオン（購入手続きのページ）
+・確認：2026-12-01、決済サービスのテスト環境でテスト用カードを使い、ログアウトした別のブラウザから、4回目以降の送信が止まること、理由が表示されないことを確認（担当：○○）
+・記録：プラグインの活動ログ（保存期間○日）</div>
+
+	<h3>よくある迷いどころ</h3>
+	<p><strong>3D セキュアを入れているので、⑤は No.16 で済む？</strong><br>
+	No.16 の例に EMV 3D セキュアが挙がっているのは確かです。ただし 3D セキュアは、申告書の別の項目（EMV 3D セキュアの導入）でも原則として導入が求められています。⑤を No.16 だけで答えてよいかは、契約先に確かめるのが確実です。回数制限やエラーの非表示も行っているなら、あわせて書いておくと説明しやすくなります。</p>
+	<p><strong>CAPTCHA を入れているので⑤は済んでいる？</strong><br>
+	CAPTCHA は、別紙aの「3.不正ログイン対策」「4.決済時・決済後の対策」に Bot 対策として載っていますが、⑤の No.13〜17 には入っていません。⑤としてどう書くかは契約先に確認してください。また、WooCommerce では、購入手続きの画面を開かずに Store API へ直接送る攻撃があり、CAPTCHA が購入手続きのすべての経路で検証されていないと効きません（<a href="credit-master-woocommerce.html">くわしくはこちら</a>）。</p>
+	<p><strong>決済サービスのリンク型の画面を使っている。</strong><br>
+	カード番号を入れる画面が決済サービスのサイトにある場合、有効性確認の多くはその画面で起きます。⑤のどの対策を誰が行っているのか（ストアのサイトか、決済サービスか）を、契約先に聞いておくと控えが書けます。</p>
+
+	<h2>WooCommerce での手段：Kessai Guard で手段になるもの・ならないもの</h2>
+	<p>私たちのプラグイン Kessai Guard（決済ガード）で、No.13〜17 のどれに手段を用意しているかを分けて書きます。「手段になる」は、その対策を行うための機能がある、という意味です。それでガイドラインの対策に当たると認められるかは、契約先の判断です。</p>
+	<div class="tablewrap">
+	<table>
+		<thead><tr><th>No.</th><th style="min-width:6.5em">Kessai Guard</th><th>内容</th></tr></thead>
+		<tbody>
+			<tr><td class="n">13</td><td><span class="mark m-part">一部</span></td><td>手で追加するブロックリスト、回数の上限に達した IP アドレスへの追加確認（新しく入れたストアの初期設定。IP アドレスの自動の締め出しは、設定でオンにできます）、分散した攻撃をストア全体の数字で見つける攻撃モード（無料版）。<strong>国単位でのアクセス遮断は行いません</strong>。サーバー会社や WAF で設定します（Pro に国内サーバー会社12社の設定手順の案内があります）。</td></tr>
+			<tr><td class="n">14</td><td><span class="mark m-yes">手段になる</span></td><td>決済の試行と失敗を、会員アカウント・メールアドレス・ブラウザ（セッション）・IP アドレスごとに数えて制限（無料版）。</td></tr>
+			<tr><td class="n">15</td><td><span class="mark m-yes">手段になる</span><br><span class="src">設定でオン</span></td><td>断られた決済を、理由を出さずにすべて同じ文言で表示（無料版）。従来の購入手続き・ブロックの購入手続き・注文の支払いページが対象。<strong>初期状態はオフ</strong>で、有効化のあとの質問で選べます（管理画面を開いている人の WordPress の言語が日本語のとき、または WooCommerce のストアの国が日本のときは、「決済が失敗した理由をお客様に表示しない」にチェックが入った状態で出ます）。置き換わるのは、WooCommerce が表示する拒否のメッセージと Store API の応答だけです。カードの入力欄が決済サービスの枠の中にある場合など、決済サービスのスクリプトが出すメッセージはそのまま残るので、実際の画面で確かめてください。</td></tr>
+			<tr><td class="n">16</td><td><span class="mark m-no">ならない</span></td><td>3D セキュアは決済サービスの機能で、Kessai Guard は提供しません。Pro には、リスクの高い注文にメールで6桁のコードを求める機能と、WooPayments・WooCommerce Stripe Gateway から 3D セキュアの結果を読み取って利用率を集計する機能がありますが、これが本人認証に当たるかは契約先の確認が必要です。なお、この読み取りは各プラグインのソースに合わせて作ったもので、本物の決済（テスト環境を含む）ではまだ確かめていません。</td></tr>
+			<tr><td class="n">17</td><td><span class="mark m-yes">手段になる</span></td><td>決済の試行と失敗の回数制限。上限を超えたリクエストは、WooCommerce が決済サービスに渡す前に止めます。マイアカウントでのカードの追加も対象です（無料版）。</td></tr>
+		</tbody>
+	</table>
+	</div>
+	<p>ほかに知っておいてほしいこと。</p>
+	<ul>
+		<li>Kessai Guard はカード番号を受け取りません。同じカード番号での連続した試行の検知など、カード番号を見て行う対策はできません。</li>
+		<li>無料版の「ガイドライン対応チェック」は、⑤の項目を自動で「対応済み」にはしません。「保護」のモードで動いていれば、いまの上限（たとえば「決済試行は10分間に5回まで」）とエラー理由の表示の設定を示して「要確認」とし、別紙aと照らし合わせたうえで、ストアが「対応済み」を選ぶ作りです。印刷や PDF 保存ができるので、上の控えの材料になります。</li>
+		<li>Pro の「申告書の回答案」は、申告書の順に答えと根拠を並べた下書きを作ります。回答と提出はストアが行います。</li>
+		<li>必要な環境は、WordPress 6.5 以上、PHP 7.4 以上、WooCommerce 9.0 以上です。動作は、テスト用の代用の決済方法を使って確かめています。Stripe・WooPayments・PayPal や国内の決済サービスのプラグインを含め、本物の決済サービスでの確認は（テスト環境も含めて）まだです。決済サービスのプラグインにかかわる部分は、各プラグインのソースに合わせて作ったものです。お使いの決済方法で、テスト環境で確かめてから申告してください。</li>
+		<li>試すときは、管理者やスタッフのアカウントでログインしたままだと止まりません（初期設定でスタッフはチェックを省略します）。ログアウトするか、別のブラウザで試してください。</li>
+	</ul>
+	<p><a href="../">Kessai Guard のご案内</a></p>
+
+	<h2>出典</h2>
+	<ul class="sources">
+		<li>クレジット取引セキュリティ対策協議会「<a href="https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.1_published.pdf">クレジットカード・セキュリティガイドライン【6.1版】</a>」（2026年3月）5-2-2-1 c 脆弱性対策</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.1_revisionpoint.pdf">6.1版 改訂ポイント</a>」（2026年3月）参考：附属文書一覧（附属文書21 セキュリティ・チェックリスト第3版の廃版）</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.0_revisionpoint.pdf">6.0版 改訂ポイント</a>」（2025年3月）EC加盟店の脆弱性対策の追加</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/pdf/supporting_document_a.pdf">EC加盟店におけるセキュリティ対策一覧 1.1版</a>」（附属文書20 別紙a、2026年3月）1.脆弱性対策 No.13〜17</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/download/supporting_document_c.xlsx">ECサイトのセキュリティ対策実施状況申告書（例）1.1版</a>」（附属文書20 別紙c、Excel）</li>
+		<li>同「<a href="https://www.j-credit.or.jp/security/document/index.html">セキュリティ対策の資料一覧</a>」</li>
+	</ul>
+	<p class="src">資料の版と中身は、2026年12月1日に上の資料で確かめたものです（リンクは12月28日に確かめ直しました）。改訂があれば、新しい版を確認してください。</p>
+</article>
+</main>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>Kessai Guard ／ 制作：<a href="https://tystudio-jp.github.io/#who">TYStudio</a> ／ <a href="../">Kessai Guard のご案内</a> ／ <a href="credit-master-woocommerce.html">WooCommerce でクレジットマスター攻撃を防ぐ</a></p>
+		<p>TYStudio のほかのプラグイン：<a href="https://tystudio-jp.github.io/eigyo-calendar/">営業日カレンダー Pro</a> ／ <a href="https://tystudio-jp.github.io/eigyo-guard/">営業メールガード（Contact Form 7 の営業メール対策）</a> ／ <a href="https://tystudio-jp.github.io/shohizei-navi/">TY 消費税ナビ Pro</a> ／ <a href="https://tystudio-jp.github.io/">製品の一覧</a></p>
+		<p>WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。</p>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Testing on WooCommerce: What to Do in the First Hour</title>
+<meta name="description" content="A wall of failed orders? A plan for the first hour of a card testing attack on WooCommerce: confirm it, close the doors, call your payment provider, refund what went through.">
+<link rel="canonical" href="https://tystudio-jp.github.io/kessai-guard/en/card-testing-first-hour.html">
+<link rel="alternate" hreflang="en" href="https://tystudio-jp.github.io/kessai-guard/en/card-testing-first-hour.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Kessai Guard">
+<meta property="og:title" content="Card testing on WooCommerce: what to do in the first hour">
+<meta property="og:description" content="Confirm the attack, close the doors, call your payment provider, refund what went through. A practical plan, with or without a plugin.">
+<meta property="og:image" content="https://tystudio-jp.github.io/kessai-guard/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kessai Guard for WooCommerce: “Stop card testing on your checkout.” next to the plugin’s dashboard during an attack">
+<meta property="og:url" content="https://tystudio-jp.github.io/kessai-guard/en/card-testing-first-hour.html">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<style>
+:root{--ink:#1d2327;--sub:#50575e;--line:#dcdcde;--bg:#ffffff;--soft:#f6f7f7;--accent:#0f6b5c;--accent-soft:#e8f4f1;--alert:#b32d2e;--alert-soft:#fcf0f1;--link:#1a56db}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.7}
+a{color:var(--link)}
+img{max-width:100%;height:auto;display:block}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#1d2327;color:#f0f0f1;border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.55;margin:0 0 20px;tab-size:4;-moz-tab-size:4}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px}
+.topnav{display:flex;gap:16px;font-size:15px}
+article{max-width:720px;margin:0 auto;padding:40px 20px 56px}
+.meta{font-size:15px;color:var(--sub);margin:0 0 28px}
+h1{font-size:clamp(28px,5.2vw,40px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,3.6vw,29px);line-height:1.3;margin:44px 0 14px;letter-spacing:-.005em}
+h3{font-size:20px;line-height:1.4;margin:28px 0 8px}
+p{margin:0 0 18px}
+ul,ol{padding-left:1.3em;margin:0 0 18px}
+li{margin-bottom:8px}
+.lead{font-size:20px}
+.time{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 22px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.warn{background:var(--alert-soft);border-left:4px solid var(--alert);border-radius:6px;padding:14px 18px;margin:0 0 22px}
+.warn p:last-child{margin-bottom:0}
+.src{font-size:15px;color:var(--sub)}
+.sources li{font-size:16px}
+.product{border:2px solid var(--accent);border-radius:12px;padding:20px 22px;margin-top:44px}
+.product h2{margin-top:0}
+.product p:last-child{margin-bottom:0}
+footer.bottom{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--sub)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Card testing on WooCommerce: what to do in the first hour","inLanguage":"en","datePublished":"2026-12-01","dateModified":"2026-12-28","url":"https://tystudio-jp.github.io/kessai-guard/en/card-testing-first-hour.html","image":"https://tystudio-jp.github.io/kessai-guard/img/og-en.png","author":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"},"publisher":{"@type":"Organization","name":"TYStudio","url":"https://tystudio-jp.github.io/"}}</script>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img width="256" height="256" src="../img/icon.png" alt="">Kessai Guard</a>
+		<nav class="topnav"><a href="../" hreflang="ja" lang="ja">日本語</a></nav>
+	</div>
+</header>
+
+<main>
+<article>
+	<h1>Card testing on WooCommerce: what to do in the first hour</h1>
+	<p class="meta">By TYStudio · December 1, 2026, updated December 28, 2026 · Checked against the WooCommerce and Stripe documents linked below</p>
+
+	<p class="lead">You open Orders and find a wall of <em>Failed</em> orders, all placed in the last few minutes, each with a note that the card was declined. Someone is using your checkout to check stolen card numbers.</p>
+	<p>This is a plan for the first hour. Most of it needs no plugin, and the steps follow what WooCommerce and Stripe themselves recommend. We make a plugin for this problem, and it gets one short paragraph at the end. You can do everything else here without it.</p>
+
+	<div class="box">
+		<p><strong>The short version</strong></p>
+		<ol>
+			<li>Confirm it's card testing (5 minutes).</li>
+			<li>Close the doors: hide cheap products, pause guest checkout, switch on WooCommerce's rate limit for the block checkout and Store API (it doesn't cover the classic checkout), check your CAPTCHA covers the block checkout.</li>
+			<li>Tell your payment provider.</li>
+			<li>Refund the payments that went through, before they turn into disputes.</li>
+		</ol>
+	</div>
+
+	<h2>1. Confirm it's card testing</h2>
+	<p><span class="time">Minutes 0–5</span></p>
+	<p>WooCommerce describes the main sign as a sudden, large increase in orders with the Failed status, often with several notes about declined cards. Look for:</p>
+	<ul>
+		<li>Many orders in a short window, mostly guest orders</li>
+		<li>Small totals, often the cheapest product or a donation</li>
+		<li>Names and email addresses that look generated</li>
+		<li>A matching spike of declines in your payment provider's dashboard. On Stripe that shows up as a jump in failed or blocked payments, and in a rise of 402 errors (<code>card_error</code>, often <code>generic_decline</code>) under Developers.</li>
+	</ul>
+	<p>There is a quieter version: very few failed orders, but new accounts appearing and cards being added to them under My account → Payment methods. Saving a card can check it without creating an order, and that check usually doesn't appear on the cardholder's statement, which is why testers like it.</p>
+	<p>The failed orders themselves are not lost sales and not a sign that your checkout is broken. The real risks are the few cards that do go through, the disputes they bring, and a decline rate that makes card issuers distrust your genuine payments for a while afterwards.</p>
+
+	<h2>2. Close the doors</h2>
+	<p><span class="time">Minutes 5–25</span></p>
+	<p>Each of these is reversible. Undo them once the attack is over and something sturdier is in place.</p>
+
+	<h3>Hide your cheapest products</h3>
+	<p>Testers want small amounts. Temporarily make low-price products private or unavailable, starting with donations and “name your price” products that have no minimum. WooCommerce's own guide calls these out, and suggests not running them without a minimum price at all.</p>
+
+	<h3>Pause guest checkout</h3>
+	<p>In <strong>WooCommerce → Settings → Accounts &amp; Privacy</strong>, uncheck <strong>Enable guest checkout (recommended)</strong>. Under <strong>Account creation</strong> on the same screen, also uncheck <strong>During checkout</strong>; otherwise a script can still create an account in the checkout form itself and pay straight away. A script now has to create and log in to an account before it can pay, which slows it down and makes each attempt easier to trace. Stripe makes the same point: the easier your payment form is to reach, the easier the attack.</p>
+	<p>It has a cost: real customers who don't want an account will leave. That's a fair trade for an hour, not for a month. And an attacker can still register accounts, so watch your Users list.</p>
+
+	<h3>Switch on WooCommerce's Store API rate limit</h3>
+	<p>The block checkout runs on the Store API, which a script can call directly without ever loading your checkout page. WooCommerce has a built-in rate limiter for it, and it is <strong>off by default</strong>. It covers the Store API only: the classic (shortcode) checkout doesn't go through the Store API, so this setting doesn't limit it. On a classic checkout, rely on the other steps in this section.</p>
+	<ul>
+		<li><strong>No code</strong> (WooCommerce 9.6 and later): in <strong>WooCommerce → Settings → Advanced → Features</strong>, turn on <strong>Rate limiting Checkout block and Store API</strong> (WooCommerce 11.3 labels it <strong>Rate limit Checkout</strong>). This limits placing an order to 3 requests per 60 seconds.</li>
+		<li><strong>With code:</strong> the <code>woocommerce_store_api_rate_limit_options</code> filter turns on a limit for all Store API POST requests. When enabled, the documented default is 25 requests per 10 seconds.</li>
+	</ul>
+<pre><code>add_filter( 'woocommerce_store_api_rate_limit_options', function () {
+	return array(
+		'enabled'       =&gt; true,
+		'proxy_support' =&gt; false, // true if the site is behind Cloudflare or another proxy
+		'limit'         =&gt; 25,
+		'seconds'       =&gt; 10,
+	);
+} );</code></pre>
+	<p>Requests are grouped by user ID for logged-in customers and by IP address otherwise. If your site sits behind a proxy such as Cloudflare, enable proxy support, or every shopper may appear to come from the same few addresses and genuine orders get blocked. WooCommerce's developer blog is clear that rate limiting slows an attack down at once but doesn't prevent it fully.</p>
+
+	<h3>If cards are being added to accounts: switch off saved cards</h3>
+	<p>If the attack goes through saved cards rather than orders, WooCommerce suggests disabling <strong>Enable payments via saved cards</strong> in your payment method's settings, where the gateway supports it.</p>
+
+	<h3>Check that your CAPTCHA actually guards the checkout</h3>
+	<p>In December 2024 WooCommerce reported attacks that went straight to the Store API, and found that several CAPTCHA plugins did not protect the block checkout or the Store API at the time. Patched versions followed. If you rely on a CAPTCHA plugin, update it and check its documentation for the block checkout.</p>
+	<p>Stripe's checklist for a CAPTCHA that isn't working: require it on every request that can test a card, make sure the token is verified on the server, raise the threshold if it gives a score, or try a different CAPTCHA.</p>
+
+	<div class="warn">
+		<p><strong>Blocking IP addresses one at a time rarely works.</strong> A serious attack rotates addresses. Stripe says that simple firewall rules built on a single signal such as the IP address are usually not enough on their own. Blocking whole countries you never ship to can help, but it is a blunt tool.</p>
+	</div>
+
+	<h2>3. Tell your payment provider</h2>
+	<p><span class="time">Minutes 25–40</span></p>
+	<p>Contact your provider while the attack is still going, not after. WooCommerce's advice is to ask them to tighten your account's security and review their anti-fraud settings with you. Things worth asking:</p>
+	<ul>
+		<li>Can they block or challenge the attack on their side while you fix yours?</li>
+		<li>Will they refund the fees for the fraudulent attempts? Refunding a payment may not return its fee, so ask.</li>
+		<li>Is anything on your account at risk, and what would they like to see from you?</li>
+	</ul>
+	<p><strong>On Stripe:</strong> Stripe's own Checkout and Payment Element have built-in card testing protection (payments it stops are marked “Blocked by Stripe”); how well it works depends on how much data your integration sends. If your Radar plan supports custom rules, you can add velocity rules. And keep your secret API key secret: with a leaked secret key, testers can create payments without going through your site at all.</p>
+	<p><strong>On WooPayments:</strong> WooCommerce's card testing guide sends WooPayments users to separate WooPayments guidance, so start there.</p>
+
+	<h2>4. Deal with the payments that went through</h2>
+	<p><span class="time">Minutes 40–60</span></p>
+	<p>WooCommerce calls this the most important step. Go through the orders from the attack window and refund every payment you believe is fraudulent, quickly. Each successful test charge is a likely dispute once the real cardholder sees it, and a dispute brings fees and paperwork that a refund avoids.</p>
+	<ul>
+		<li>Don't ship anything from the attack window until you've checked it.</li>
+		<li>Don't keep retrying payments on cards that fraudulent customers saved during the attack. Stripe warns that doing so repeats the original attack.</li>
+		<li>Before you bulk-delete the failed orders, note the time window and a few order numbers. Your provider may ask.</li>
+	</ul>
+
+	<h2>After the first hour</h2>
+	<p>The quick fixes above buy time; some of them (no guest checkout, hidden products) cost you sales if they stay. Stripe's advice for the longer term is to layer several controls, so that genuine shoppers pass and scripts don't. The controls it lists include:</p>
+	<ul>
+		<li>rate limits on the payment and checkout flow, not just on the network</li>
+		<li>a limit on how many cards can be added to one account</li>
+		<li>a limit on how many customer accounts one IP address can create</li>
+		<li>a limit on how often the same product can be bought</li>
+		<li>filtering requests by user agent and other parameters</li>
+		<li>a CAPTCHA combined with rate limits, for example letting the first payment from an IP address through and asking for a CAPTCHA on that address's requests for the next few hours</li>
+	</ul>
+	<p>Stripe also recommends monitoring your integration afterwards to make sure the controls are working. In practice, that means keeping an eye on failed payments and failed orders over the next few days.</p>
+
+	<div class="product">
+		<h2>Where Kessai Guard fits</h2>
+		<p>Kessai Guard is our WordPress plugin for this. It adds rate limits of its own to the classic checkout, the block checkout and Store API, pay-for-order, add payment method and two gateway endpoints, counting payment attempts and failed payments per IP address, account, email and session, with no CAPTCHA for regular customers. A customer stopped by mistake sees a reference number; you look it up on the dashboard and release them. If you're under attack now, install the free edition and answer “Yes, switch attack mode on now” to “Is your store receiving a wave of failed or fake orders right now?”: attack mode switches on at once. The free edition has no time limit. It needs WordPress 6.5, PHP 7.4 and WooCommerce 9.0 or later. It does not replace your provider's fraud tools, it can't see payment pages your provider hosts, and it has not yet been tried with real payments through Stripe, WooPayments or PayPal. <a href="./">How it works, and what it doesn't stop</a>.</p>
+	</div>
+
+	<h2>Sources</h2>
+	<ul class="sources">
+		<li>WooCommerce: <a href="https://woocommerce.com/document/how-do-i-prevent-and-respond-to-card-testing-attacks/">How do I prevent and respond to card testing attacks?</a></li>
+		<li>WooCommerce: <a href="https://woocommerce.com/document/configuring-woocommerce-settings/accounts-and-privacy/">Accounts and privacy settings</a></li>
+		<li>WooCommerce Developer Docs: <a href="https://developer.woocommerce.com/docs/apis/store-api/rate-limiting/">Store API rate limiting</a></li>
+		<li>WooCommerce Developer Blog (December 18, 2024): <a href="https://developer.woocommerce.com/2024/12/18/card-testing-attacks-and-the-store-api/">Card testing attacks and the Store API</a></li>
+		<li>Stripe: <a href="https://docs.stripe.com/disputes/prevention/card-testing">Card testing</a></li>
+	</ul>
+	<p class="src">Settings names and default values are as those pages gave them on December 1, 2026; the links were checked again on December 28, 2026. They can change with new versions of WooCommerce.</p>
+</article>
+</main>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>Kessai Guard · made by <a href="https://tystudio-jp.github.io/en/">TYStudio</a> · <a href="./">Kessai Guard for WooCommerce</a> · <a href="../" hreflang="ja" lang="ja">日本語</a></p>
+		<p>Other plugins by TYStudio: <a href="https://tystudio-jp.github.io/en/">all products</a></p>
+		<p>WordPress is a trademark of the WordPress Foundation; WooCommerce is a trademark of Automattic Inc. Stripe is a trademark of Stripe, Inc.</p>
+	</div>
+</footer>
+
+</body>
+</html>
