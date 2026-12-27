@@ -142,7 +142,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			<p class="urgent"><strong>Under attack right now?</strong> Install the free edition and answer “Yes, switch attack mode on now” to the setup question “Is your store receiving a wave of failed or fake orders right now?”. Attack mode switches on at once, at level 1, for 24 hours (<a href="#manual">how that differs from automatic attack mode</a>). Then read <a href="card-testing-first-hour.html">what to do in the first hour</a>.</p>
 		</div>
 		<figure>
-			<div class="shot"><img width="1280" height="900" src="../img/en/dashboard.webp" alt="Kessai Guard dashboard: protection status, attack mode, and the counts of payment attempts, failed payments, blocked requests and lockouts"></div>
+			<div class="shot"><img width="1280" height="1052" src="../img/en/dashboard.webp" alt="Kessai Guard dashboard: an under-attack notice, attack mode at level 1, and the counts of payment attempts, failed payments, blocked requests and lockouts"></div>
 			<figcaption class="cap">The free edition's dashboard during an attack (demo store, made-up data)</figcaption>
 		</figure>
 	</div>
@@ -293,9 +293,9 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				</div>
 				<p>A customer account that reaches a limit is locked out for 30 minutes. Each repeat within a day makes the lockout four times longer (2 hours, then 8), up to 24 hours, never for good. A browser session is refused until its count falls below the limit. An IP address alone leads to the extra check, unless you switch IP lockouts on. After three failed payments from one address within an hour, the next payment from it has to wait: 5 minutes at first, at most 15.</p>
 				<p>Only one payment of an order runs at a time, and an order that has already been paid isn't sent to your gateway again.</p>
-				<p>Quick setup has three presets (Standard, Cautious, Strict) and six kinds of store. “Digital goods, tickets, gift cards”, for example, tightens the defaults to 4 attempts and 2 failures.</p>
+				<p>Quick setup has three presets (Standard, Relaxed, Strict) and six kinds of store. “Digital goods, tickets, gift cards”, for example, tightens the defaults to 4 attempts and 2 failures.</p>
 			</div>
-			<figure><div class="shot"><img width="1280" height="900" src="../img/en/settings.webp" alt="Quick setup: Standard, Cautious and Strict protection, and six kinds of store such as physical goods, digital goods and subscriptions" loading="lazy"></div><figcaption class="cap">Quick setup sets every limit in one step</figcaption></figure>
+			<figure><div class="shot"><img width="1280" height="963" src="../img/en/settings.webp" alt="Quick setup: Standard, Relaxed and Strict protection, and six kinds of store such as physical goods, digital goods and subscriptions" loading="lazy"></div><figcaption class="cap">Quick setup sets every limit in one step</figcaption></figure>
 		</div>
 
 		<div class="feature">
@@ -305,7 +305,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<p>Normally the puzzle is light (12 bits). During an attack, and in the extra check, it is harder (16 bits by default). We measured that on December 17, 2026 in Chromium with the CPU slowed to a quarter: 90% of waits were under half a second.</p>
 				<p>Two cheaper signals catch the simplest bots first: the software name a request announces (for example a command-line HTTP client), and a hidden trap field on the classic checkout, the pay-for-order page and the login and registration forms.</p>
 			</div>
-			<figure><div class="shot"><img width="1280" height="900" src="../img/en/log.webp" alt="Activity log: each entry gives the time and the reason in a sentence" loading="lazy"></div><figcaption class="cap">The activity log says why, in a sentence. Search it by the start of an IP address or email address (demo store)</figcaption></figure>
+			<figure><div class="shot"><img width="1280" height="949" src="../img/en/log.webp" alt="Activity log: each entry gives the time and the reason in a sentence" loading="lazy"></div><figcaption class="cap">The activity log says why, in a sentence. Search it by the start of an IP address or email address (demo store)</figcaption></figure>
 		</div>
 
 		<div class="feature">
@@ -324,7 +324,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<p>If the attack continues, the level goes up one step every 10 minutes. Attack mode stays on for 60 minutes after the last burst, then comes down one level at a time. You get an email when it starts and another when it ends, with how long it lasted and what was stopped. A long attack brings another email after 6, 24 and 72 hours.</p>
 				<p id="manual"><strong>Switched on by hand</strong> (on the dashboard, where you pick level 1, 2 or 3, or by answering “Yes” to the setup question about an ongoing attack, which starts it at level 1), attack mode works differently: it stays at the level it started at, doesn't step up by itself, sends no emails, and switches itself off after 24 hours unless you switch it off sooner. While it is on, automatic detection waits; once you switch it off (with the button, not “Release everyone”), detection works again with its levels and emails.</p>
 			</div>
-			<figure><div class="shot"><img width="1280" height="900" src="../img/en/dashboard.webp" alt="Dashboard card showing attack mode at level 1, with the trigger and the time it switches off, plus a button to switch it off" loading="lazy"></div><figcaption class="cap">The dashboard says what started attack mode and when it ends</figcaption></figure>
+			<figure><div class="shot"><img width="1280" height="1052" src="../img/en/dashboard.webp" alt="Dashboard card showing attack mode at level 1, with the trigger and the time it switches off, plus a button to switch it off" loading="lazy"></div><figcaption class="cap">The dashboard says what started attack mode and when it ends</figcaption></figure>
 		</div>
 
 		<div class="feature">
@@ -333,7 +333,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<p>Every order placed through the checkout gets a score from 0 to 100 with its reasons in plain words, on the order and in the orders list: several email addresses from one network, several buyers shipping to one address, a billing country that doesn't match the shipping country (or the country of the IP address, if you have set up WooCommerce's geolocation database), and more. Orders that share details are linked to each other. The review band starts at 40 and the high band at 70; you can change both, and the points of every reason.</p>
 				<p>The free edition shows the score. It never holds or stops an order because of it. That's what Pro is for.</p>
 			</div>
-			<figure><div class="shot"><img width="1280" height="900" src="../img/en/order.webp" alt="Order screen with the Kessai Guard box showing the risk score and its reasons" loading="lazy"></div><figcaption class="cap">The score on the order screen</figcaption></figure>
+			<figure><div class="shot"><img width="1280" height="737" src="../img/en/order.webp" alt="Order screen with the Kessai Guard box showing the risk score and its reasons" loading="lazy"></div><figcaption class="cap">The score on the order screen</figcaption></figure>
 		</div>
 
 		<div class="feature">
@@ -496,7 +496,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 	<div class="wrap narrow">
 		<h2>For stores in Japan</h2>
 		<p>Kessai Guard was built in Japan, where the Credit Card Security Guidelines (version 6.1, March 2026) ask online merchants to take measures against card testing (“credit master” attacks) and, when asked, to declare them to their acquirer or payment service provider. The free edition includes a self-check against those guidelines, and the risk score understands Japanese addresses. It is an aid for your own review, not a certificate of compliance. Details are on the <a href="../" hreflang="ja" lang="ja">Japanese page</a>.</p>
-		<figure><div class="shot"><img width="1280" height="900" src="../img/en/guideline.webp" alt="Guideline check tab listing the measures of the Japanese guidelines with their status" loading="lazy"></div><figcaption class="cap">Guideline check (shown when the admin language is Japanese or the store is located in Japan). The checklist itself is in Japanese, like the guidelines it follows.</figcaption></figure>
+		<figure><div class="shot"><img width="1280" height="1021" src="../img/en/guideline.webp" alt="Guideline check tab listing the measures of the Japanese guidelines with their status" loading="lazy"></div><figcaption class="cap">Guideline check (shown when the admin language is Japanese or the store is located in Japan). The checklist itself is in Japanese, like the guidelines it follows.</figcaption></figure>
 	</div>
 </section>
 
